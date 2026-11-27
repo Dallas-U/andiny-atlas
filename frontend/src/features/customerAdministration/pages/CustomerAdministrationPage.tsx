@@ -1,4 +1,5 @@
 import {
+    useCallback,
     useEffect,
     useState,
     type FormEvent,
@@ -19,7 +20,8 @@ import {
 import {
     createCustomerUser,
     listCustomerUsers,
-    updateCustomerUserStatus,
+    activateCustomerUser,
+    deactivateCustomerUser,
 } from "../api/customerUserAdministration.api";
 
 import type {
@@ -102,7 +104,7 @@ function CustomerAdministrationPage() {
         useState("");
 
     const [userRole, setUserRole] =
-        useState<CustomerUserRole>("AGENT");
+        useState<CustomerUserRole>("agent");
 
     const [errorMessage, setErrorMessage] =
         useState<string | null>(null);
@@ -117,7 +119,7 @@ function CustomerAdministrationPage() {
     }
 
 
-    async function loadBranches(): Promise<void> {
+    const loadBranches = useCallback(async (): Promise<void> => {
         if (!organizationId) {
             setBranches([]);
             return;
@@ -133,18 +135,6 @@ function CustomerAdministrationPage() {
                 );
 
             setBranches(result);
-
-            if (
-                selectedBranchId &&
-                !result.some(
-                    (branch) =>
-                        branch.branch_id ===
-                        selectedBranchId,
-                )
-            ) {
-                setSelectedBranchId(null);
-                setDepartments([]);
-            }
         } catch (error) {
             console.error(
                 "Failed to load branches:",
@@ -157,8 +147,7 @@ function CustomerAdministrationPage() {
         } finally {
             setIsLoadingBranches(false);
         }
-    }
-
+    }, [organizationId]);
 
     async function loadDepartments(
         branchId: string,
@@ -190,7 +179,7 @@ function CustomerAdministrationPage() {
     }
 
 
-    async function loadCustomerUsers(): Promise<void> {
+    const loadCustomerUsers = useCallback(async (): Promise<void> => {
         if (!organizationId) {
             setCustomerUsers([]);
             return;
@@ -201,9 +190,7 @@ function CustomerAdministrationPage() {
             setErrorMessage(null);
 
             const result =
-                await listCustomerUsers(
-                    organizationId,
-                );
+                await listCustomerUsers();
 
             setCustomerUsers(result);
         } catch (error) {
@@ -218,17 +205,28 @@ function CustomerAdministrationPage() {
         } finally {
             setIsLoadingUsers(false);
         }
-    }
-
+    }, [organizationId]);
 
     useEffect(() => {
         void loadBranches();
-    }, [organizationId]);
-
+    }, [loadBranches]);
 
     useEffect(() => {
         void loadCustomerUsers();
-    }, [organizationId]);
+    }, [loadCustomerUsers]);
+
+    useEffect(() => {
+        if (
+            selectedBranchId &&
+            !branches.some(
+                (branch) =>
+                    branch.branch_id === selectedBranchId,
+            )
+        ) {
+            setSelectedBranchId(null);
+            setDepartments([]);
+        }
+    }, [branches, selectedBranchId]);
 
 
     useEffect(() => {
@@ -366,8 +364,6 @@ function CustomerAdministrationPage() {
             clearMessages();
 
             await createCustomerUser({
-                organization_id:
-                    organizationId,
                 full_name:
                     userFullName.trim(),
                 email:
@@ -381,7 +377,7 @@ function CustomerAdministrationPage() {
             setUserFullName("");
             setUserEmail("");
             setUserPassword("");
-            setUserRole("AGENT");
+            setUserRole("agent");
 
             setSuccessMessage(
                 "Customer user created successfully.",
@@ -410,13 +406,11 @@ function CustomerAdministrationPage() {
             setUpdatingUserId(user.id);
             clearMessages();
 
-            await updateCustomerUserStatus(
-                user.id,
-                {
-                    is_active:
-                        !user.is_active,
-                },
-            );
+            if (user.is_active) {
+                await deactivateCustomerUser(user.id);
+            } else {
+                await activateCustomerUser(user.id);
+            }
 
             setSuccessMessage(
                 `User ${user.full_name} was successfully ${user.is_active
@@ -904,15 +898,15 @@ function CustomerAdministrationPage() {
                                         }
                                         className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-white outline-none focus:border-blue-500"
                                     >
-                                        <option value="AGENT">
+                                        <option value="agent">
                                             Agent
                                         </option>
 
-                                        <option value="SUPERVISOR">
+                                        <option value="supervisor">
                                             Supervisor
                                         </option>
 
-                                        <option value="ADMIN">
+                                        <option value="admin">
                                             Administrator
                                         </option>
                                     </select>

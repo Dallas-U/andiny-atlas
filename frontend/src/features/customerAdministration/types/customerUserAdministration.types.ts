@@ -1,29 +1,14 @@
-export type CustomerUserRole =
-    | "AGENT"
-    | "SUPERVISOR"
-    | "ADMIN";
+import type {
+    AdminUser,
+    CreateAdminUserRequest,
+    UserRole,
+} from "../../administration/types/userAdministration.types";
 
+export type CustomerUserRole = Exclude<UserRole, "super_admin">;
 
-export interface CustomerUser {
-    id: string;
-    full_name: string;
-    email: string;
-    role: CustomerUserRole;
-    organization_id: string | null;
-    is_active: boolean;
-    created_at: string;
-}
+export type CustomerUser = AdminUser;
 
-
-export interface CreateCustomerUserRequest {
-    organization_id: string;
-    full_name: string;
-    email: string;
-    password: string;
-    role: CustomerUserRole;
-}
-
-
-export interface UpdateCustomerUserStatusRequest {
-    is_active: boolean;
-}
+export type CreateCustomerUserRequest = Omit<
+    CreateAdminUserRequest,
+    "organization_id"
+>;

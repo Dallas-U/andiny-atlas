@@ -1,4 +1,5 @@
 import {
+    useCallback,
     useEffect,
     useState,
     type FormEvent,
@@ -153,7 +154,7 @@ function UserAdministrationPage() {
     }
 
 
-    async function loadOrganizations(): Promise<void> {
+    const loadOrganizations = useCallback(async (): Promise<void> => {
         if (!isSuperAdmin) {
             setOrganizations([]);
             return;
@@ -181,8 +182,7 @@ function UserAdministrationPage() {
         } finally {
             setIsLoadingOrganizations(false);
         }
-    }
-
+    }, [isSuperAdmin]);
 
     useEffect(() => {
         void loadUsers(1);
@@ -190,12 +190,8 @@ function UserAdministrationPage() {
 
 
     useEffect(() => {
-        if (isSuperAdmin) {
-            void loadOrganizations();
-        } else {
-            setOrganizations([]);
-        }
-    }, [isSuperAdmin]);
+        void loadOrganizations();
+    }, [loadOrganizations]);
 
 
     function updateForm(
