@@ -178,8 +178,7 @@ class CaseRepository:
 
         if customer_name:
             statement = statement.where(
-                func.lower(Investigation.customer_name)
-                == customer_name.strip().lower()
+                Investigation.customer_name.ilike(f"%{customer_name.strip()}%")
             )
 
         if phone_number:
@@ -227,8 +226,7 @@ class CaseRepository:
         # Customer filters
         if query.customer_name:
             conditions.append(
-                func.lower(Investigation.customer_name)
-                == query.customer_name.strip().lower()
+                Investigation.customer_name.ilike(f"%{query.customer_name.strip()}%")
             )
 
         if query.phone_number:

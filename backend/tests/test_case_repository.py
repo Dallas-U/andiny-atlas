@@ -552,3 +552,127 @@ def test_get_statistics(
         "pending_cases": 2,
         "escalated_cases": 1,
     }
+
+
+def test_search_cases_matches_partial_customer_name_case_insensitively(
+    isolated_repository: CaseRepository,
+):
+    case = build_case(
+        customer_name="Demo Borrower — LN-38117",
+    )
+    isolated_repository.create_case(case)
+
+    first_name_results = isolated_repository.search_cases(
+        customer_name="demo",
+    )
+    surname_results = isolated_repository.search_cases(
+        customer_name="BORROWER",
+    )
+
+    assert first_name_results == [case]
+    assert surname_results == [case]
+
+
+def test_query_cases_matches_partial_customer_name_case_insensitively(
+    isolated_repository: CaseRepository,
+):
+    case = build_case(
+        customer_name="Demo Borrower",
+    )
+    isolated_repository.create_case(case)
+
+    cases, total_records = isolated_repository.query_cases(
+        CaseQuery(customer_name="bOrRoW"),
+    )
+
+    assert total_records == 1
+    assert cases == [case]
+
+
+def test_query_cases_combines_partial_name_phone_and_status_filters(
+    isolated_repository: CaseRepository,
+):
+    matching_case = build_case(
+        case_id="case-001",
+        customer_name="Demo Borrower",
+        phone_number="08029876543",
+        status=InvestigationStatus.ESCALATED,
+    )
+
+    wrong_phone_case = build_case(
+        case_id="case-002",
+        customer_name="Demo Borrower",
+        phone_number="08021111111",
+        status=InvestigationStatus.ESCALATED,
+    )
+
+    wrong_status_case = build_case(
+        case_id="case-003",
+        customer_name="Demo Borrower",
+        phone_number="08029876543",
+        status=InvestigationStatus.RESOLVED,
+    )
+
+    isolated_repository.create_case(matching_case)
+    isolated_repository.create_case(wrong_phone_case)
+    isolated_repository.create_case(wrong_status_case)
+
+    cases, total_records = isolated_repository.query_cases(
+        CaseQuery(
+            customer_name="borrow",
+            phone_number="08029876543",
+            status=InvestigationStatus.ESCALATED,
+        )
+    )
+
+    assert total_records == 1
+    assert cases == [matching_case]
+
+
+def test_query_cases_paginates_partial_name_matches_and_preserves_total(
+    isolated_repository: CaseRepository,
+):
+    first_case = build_case(
+        case_id="case-001",
+        customer_name="Demo Borrower One",
+        timestamp=datetime(2026, 7, 11, 10, 0, tzinfo=UTC),
+    )
+
+    second_case = build_case(
+        case_id="case-002",
+        customer_name="Demo Borrower Two",
+        timestamp=datetime(2026, 7, 11, 11, 0, tzinfo=UTC),
+    )
+
+    third_case = build_case(
+        case_id="case-003",
+        customer_name="Demo Borrower Three",
+        timestamp=datetime(2026, 7, 11, 12, 0, tzinfo=UTC),
+    )
+
+    non_matching_case = build_case(
+        case_id="case-004",
+        customer_name="Other Customer",
+        timestamp=datetime(2026, 7, 11, 13, 0, tzinfo=UTC),
+    )
+
+    for case in (
+        first_case,
+        second_case,
+        third_case,
+        non_matching_case,
+    ):
+        isolated_repository.create_case(case)
+
+    cases, total_records = isolated_repository.query_cases(
+        CaseQuery(
+            customer_name="demo",
+            page=2,
+            page_size=1,
+            sort_by=CaseSortField.TIMESTAMP,
+            sort_order=SortOrder.ASC,
+        )
+    )
+
+    assert total_records == 3
+    assert cases == [second_case]
