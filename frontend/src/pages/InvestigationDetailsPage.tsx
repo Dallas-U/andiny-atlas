@@ -12,12 +12,14 @@ import type { CaseResponse } from "../features/investigation/types/investigation
 
 import Card from "../shared/components/Card";
 import PageHeader from "../shared/components/PageHeader";
+import { useAuth } from "../shared/auth/AuthContext";
 
 function InvestigationDetailsPage() {
-
     const { caseId } = useParams({
         from: "/dashboard/investigations/$caseId",
     });
+
+    const { currentUser, isLoadingUser } = useAuth();
 
     const [investigation, setInvestigation] =
         useState<CaseResponse | null>(null);
@@ -67,10 +69,22 @@ function InvestigationDetailsPage() {
         );
     }
 
+    const canEditInvestigation =
+        !isLoadingUser &&
+        currentUser !== null &&
+        investigation !== null &&
+        currentUser.id === investigation.created_by;
+
+    const canViewInvestigationHistory =
+        !isLoadingUser &&
+        currentUser !== null &&
+        ["supervisor", "admin", "super_admin"].includes(
+            currentUser.role,
+        );
+
     return (
         <main className="min-h-screen bg-slate-950 px-10 py-8">
             <div className="mx-auto max-w-5xl">
-
                 <div className="mb-8">
                     <BackButton
                         to="/dashboard/investigations"
@@ -84,16 +98,12 @@ function InvestigationDetailsPage() {
                 />
 
                 <div className="mt-8 space-y-8">
-
                     {isLoading && (
                         <Card>
                             <div className="space-y-6">
                                 <LoadingSkeleton className="h-8 w-1/2" />
-
                                 <LoadingSkeleton className="h-5 w-1/3" />
-
                                 <LoadingSkeleton className="h-20 w-full" />
-
                                 <LoadingSkeleton className="h-20 w-full" />
                             </div>
                         </Card>
@@ -109,28 +119,27 @@ function InvestigationDetailsPage() {
                             </Card>
                         )}
 
-                    {!isLoading &&
-                        investigation && (
-                            <>
-                                <InvestigationDetails
-                                    investigation={investigation}
-                                />
+                    {!isLoading && investigation && (
+                        <>
+                            <InvestigationDetails
+                                investigation={investigation}
+                            />
 
+                            {canEditInvestigation && (
                                 <EditInvestigationForm
                                     investigation={investigation}
-                                    onUpdated={
-                                        handleInvestigationUpdated
-                                    }
+                                    onUpdated={handleInvestigationUpdated}
                                 />
+                            )}
 
+                            {canViewInvestigationHistory && (
                                 <InvestigationHistory
-                                    key={
-                                        historyRefreshKey
-                                    }
+                                    key={historyRefreshKey}
                                     caseId={caseId}
                                 />
-                            </>
-                        )}
+                            )}
+                        </>
+                    )}
                 </div>
             </div>
         </main>

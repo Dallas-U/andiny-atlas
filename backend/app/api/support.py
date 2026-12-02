@@ -320,7 +320,7 @@ def get_case_history(
     "/cases/{case_id}",
     response_model=CaseResponse,
     dependencies=[
-        Depends(require_all_cases_viewer),
+        Depends(require_own_case_viewer),
     ],
     responses={
         404: {
@@ -348,6 +348,12 @@ def get_case(
         case=domain_case,
         current_user=current_user,
     )
+
+    if (
+        current_user.role == UserRole.AGENT
+        and domain_case.created_by != current_user.id
+    ):
+        raise AuthorizationException()
 
     return _case_to_response(domain_case)
 

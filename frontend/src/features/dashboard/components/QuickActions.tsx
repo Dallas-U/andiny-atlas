@@ -35,7 +35,7 @@ function QuickActions() {
                 "dashboard.quickActions.searchInvestigations.description",
             ),
             icon: Search,
-            to: "/dashboard/investigations",
+            to: "/dashboard/search-investigations",
         },
         {
             title: t(

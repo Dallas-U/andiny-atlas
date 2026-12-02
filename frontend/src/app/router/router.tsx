@@ -10,6 +10,7 @@ import AuthLayout from "../../layouts/AuthLayout";
 import DashboardPage from "../../pages/DashboardPage";
 import LoginPage from "../../pages/LoginPage";
 import InvestigationsPage from "../../pages/InvestigationsPage";
+import SearchInvestigationsPage from "../../pages/SearchInvestigationsPage";
 import ReportsPage from "../../features/reports/pages/ReportsPage";
 import NewInvestigationPage from "../../pages/NewInvestigationPage";
 import AnalyticsPage from "../../features/analytics/pages/AnalyticsPage";
@@ -104,6 +105,19 @@ const investigationsRoute = createRoute({
         }
     },
     component: InvestigationsPage,
+});
+
+const searchInvestigationsRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/dashboard/search-investigations",
+    beforeLoad: ({ context }) => {
+        if (!context.auth.isAuthenticated) {
+            throw redirect({
+                to: "/",
+            });
+        }
+    },
+    component: SearchInvestigationsPage,
 });
 
 const investigationDetailsRoute = createRoute({
@@ -223,6 +237,7 @@ const routeTree = rootRoute.addChildren([
     dashboardRoute,
     newInvestigationRoute,
     investigationsRoute,
+    searchInvestigationsRoute,
     investigationDetailsRoute,
     reportsRoute,
     analyticsRoute,
