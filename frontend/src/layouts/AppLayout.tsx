@@ -1,17 +1,20 @@
 import type { ReactNode } from "react";
 
+import DashboardHeader from "../features/dashboard/components/DashboardHeader";
+import DashboardSidebar from "../features/dashboard/components/DashboardSidebar";
+
 type AppLayoutProps = {
     children: ReactNode;
 };
 
 function AppLayout({ children }: AppLayoutProps) {
     return (
-        <div className="min-h-screen bg-slate-950 text-white">
-            <header className="border-b border-slate-800 px-6 py-4">
-                <h1 className="text-xl font-semibold">Andiny Atlas</h1>
-            </header>
-
-            <main className="p-6">{children}</main>
+        <div className="atlas-app-shell min-h-screen bg-[#F3F6FA] text-[#1C2D42] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+            <DashboardSidebar />
+            <div className="min-w-0">
+                <DashboardHeader />
+                {children}
+            </div>
         </div>
     );
 }

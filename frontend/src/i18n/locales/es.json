@@ -9,7 +9,17 @@
             "investigations": "Investigaciones",
             "search": "Buscar investigaciones",
             "reports": "Informes",
-            "analytics": "Analítica"
+            "analytics": "Analítica",
+            "insights": "Análisis",
+            "administration": "Administración",
+            "mainNavigation": "Navegación principal",
+            "organizations": "Organizaciones",
+            "exports": "Centro de exportación",
+            "customerAdministration": "Administración de clientes",
+            "organizationAdministration": "Administración de organizaciones",
+            "userAdministration": "Administración de usuarios",
+            "newInvestigation": "Nueva investigación",
+            "investigationDetails": "Detalles de la investigación"
         },
         "supervisorWorkspace": "Espacio del supervisor",
         "greeting": "Buenos días, {{name}}",

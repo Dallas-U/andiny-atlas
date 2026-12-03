@@ -1,8 +1,6 @@
 import { ArrowUpRight, Check, ClipboardCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import DashboardHeader from "../features/dashboard/components/DashboardHeader";
-import DashboardSidebar from "../features/dashboard/components/DashboardSidebar";
 import InvestigationStatistics from "../features/dashboard/components/InvestigationStatistics";
 import QuickActions from "../features/dashboard/components/QuickActions";
 import RecentInvestigations from "../features/dashboard/components/RecentInvestigations";
@@ -82,13 +80,7 @@ function DashboardPage() {
         : currentUser?.full_name ?? t("roles.unknown");
 
     return (
-        <div className="min-h-screen bg-[#F3F6FA] text-[#1C2D42] lg:grid lg:grid-cols-[226px_minmax(0,1fr)]">
-            <DashboardSidebar />
-
-            <div className="min-w-0">
-                <DashboardHeader />
-
-                <main className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-8 sm:py-8">
+        <main className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-8 sm:py-8">
                     <section className="mb-6 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
                         <div>
                             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52749A]">
@@ -121,9 +113,7 @@ function DashboardPage() {
                             <span>{t("dashboard.organizationScoped")}</span>
                         )}
                     </footer>
-                </main>
-            </div>
-        </div>
+        </main>
     );
 }
 

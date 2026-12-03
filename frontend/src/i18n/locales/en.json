@@ -9,7 +9,17 @@
             "investigations": "Investigations",
             "search": "Search investigations",
             "reports": "Reports",
-            "analytics": "Analytics"
+            "analytics": "Analytics",
+            "insights": "Insights",
+            "administration": "Administration",
+            "mainNavigation": "Main navigation",
+            "organizations": "Organizations",
+            "exports": "Export centre",
+            "customerAdministration": "Customer administration",
+            "organizationAdministration": "Organization administration",
+            "userAdministration": "User administration",
+            "newInvestigation": "New investigation",
+            "investigationDetails": "Investigation details"
         },
         "supervisorWorkspace": "Supervisor workspace",
         "greeting": "Good morning, {{name}}",

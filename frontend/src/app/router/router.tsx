@@ -5,8 +5,10 @@ import {
     createRouter,
     redirect,
 } from "@tanstack/react-router";
+import type { ReactElement } from "react";
 
 import AuthLayout from "../../layouts/AuthLayout";
+import AppLayout from "../../layouts/AppLayout";
 import DashboardPage from "../../pages/DashboardPage";
 import LoginPage from "../../pages/LoginPage";
 import InvestigationsPage from "../../pages/InvestigationsPage";
@@ -51,6 +53,18 @@ function AuthLayoutRoute() {
     );
 }
 
+function withAppLayout(Page: () => ReactElement) {
+    function AppLayoutPage() {
+        return (
+            <AppLayout>
+                <Page />
+            </AppLayout>
+        );
+    }
+
+    return AppLayoutPage;
+}
+
 const loginRoute = createRoute({
     getParentRoute: () => authLayoutRoute,
     path: "/",
@@ -76,7 +90,7 @@ const dashboardRoute = createRoute({
             });
         }
     },
-    component: DashboardPage,
+    component: withAppLayout(DashboardPage),
 });
 
 const newInvestigationRoute = createRoute({
@@ -90,7 +104,7 @@ const newInvestigationRoute = createRoute({
             });
         }
     },
-    component: NewInvestigationPage,
+    component: withAppLayout(NewInvestigationPage),
 });
 
 const investigationsRoute = createRoute({
@@ -104,7 +118,7 @@ const investigationsRoute = createRoute({
             });
         }
     },
-    component: InvestigationsPage,
+    component: withAppLayout(InvestigationsPage),
 });
 
 const searchInvestigationsRoute = createRoute({
@@ -117,7 +131,7 @@ const searchInvestigationsRoute = createRoute({
             });
         }
     },
-    component: SearchInvestigationsPage,
+    component: withAppLayout(SearchInvestigationsPage),
 });
 
 const investigationDetailsRoute = createRoute({
@@ -131,7 +145,7 @@ const investigationDetailsRoute = createRoute({
             });
         }
     },
-    component: InvestigationDetailsPage,
+    component: withAppLayout(InvestigationDetailsPage),
 });
 
 const reportsRoute = createRoute({
@@ -145,7 +159,7 @@ const reportsRoute = createRoute({
             });
         }
     },
-    component: ReportsPage,
+    component: withAppLayout(ReportsPage),
 });
 
 const analyticsRoute = createRoute({
@@ -159,7 +173,7 @@ const analyticsRoute = createRoute({
             });
         }
     },
-    component: AnalyticsPage,
+    component: withAppLayout(AnalyticsPage),
 });
 
 const organizationsRoute = createRoute({
@@ -173,7 +187,7 @@ const organizationsRoute = createRoute({
             });
         }
     },
-    component: OrganizationsPage,
+    component: withAppLayout(OrganizationsPage),
 });
 
 const exportsRoute = createRoute({
@@ -187,7 +201,7 @@ const exportsRoute = createRoute({
             });
         }
     },
-    component: ExportCenterPage,
+    component: withAppLayout(ExportCenterPage),
 });
 
 const userAdministrationRoute = createRoute({
@@ -201,7 +215,7 @@ const userAdministrationRoute = createRoute({
             });
         }
     },
-    component: UserAdministrationPage,
+    component: withAppLayout(UserAdministrationPage),
 });
 
 const customerAdministrationRoute = createRoute({
@@ -215,7 +229,7 @@ const customerAdministrationRoute = createRoute({
             });
         }
     },
-    component: CustomerAdministrationPage,
+    component: withAppLayout(CustomerAdministrationPage),
 });
 
 const organizationAdministrationRoute = createRoute({
@@ -229,7 +243,7 @@ const organizationAdministrationRoute = createRoute({
             });
         }
     },
-    component: OrganizationAdministrationPage,
+    component: withAppLayout(OrganizationAdministrationPage),
 });
 
 const routeTree = rootRoute.addChildren([
