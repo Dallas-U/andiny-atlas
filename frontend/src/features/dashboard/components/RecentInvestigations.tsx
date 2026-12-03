@@ -1,259 +1,170 @@
+import { ArrowUpRight, FileSearch, LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import {
-    ArrowUpRight,
-    FolderOpen,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import Card from "../../../shared/components/Card";
-import EmptyState from "../../../shared/components/EmptyState";
-import LoadingSkeleton from "../../../shared/components/LoadingSkeleton";
-import StatusBadge from "../../../shared/components/StatusBadge";
-
+import { getCases } from "../../investigation/api/investigation.api";
+import type {
+    CaseResponse,
+    InvestigationStatus,
+} from "../../investigation/types/investigation.types";
+import { useAuth } from "../../../shared/auth/AuthContext";
 import {
     formatExactDate,
     formatRelativeDate,
 } from "../../../shared/utils/date";
 
-import { getMyCases } from "../../investigation/api/investigation.api";
-
-import type {
-    CaseResponse,
-} from "../../investigation/types/investigation.types";
-
+const statusStyles: Record<InvestigationStatus, string> = {
+    Resolved: "bg-[#E8F6ED] text-[#2C7A53]",
+    Waiting: "bg-[#FFF4DE] text-[#9D6718]",
+    "Technical Investigation": "bg-[#EAF3FC] text-[#205F9E]",
+    Escalated: "bg-[#FFEDED] text-[#B74E56]",
+};
 
 function RecentInvestigations() {
     const navigate = useNavigate();
     const { t } = useTranslation();
-
-    const [investigations, setInvestigations] =
-        useState<CaseResponse[]>([]);
-
-    const [isLoading, setIsLoading] =
-        useState(true);
-
-    const [errorMessage, setErrorMessage] =
-        useState<string | null>(null);
-
+    const { currentUser } = useAuth();
+    const organizationId = currentUser?.organization_id;
+    const [investigations, setInvestigations] = useState<CaseResponse[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
 
     useEffect(() => {
+        let isMounted = true;
+
         async function loadRecentInvestigations(): Promise<void> {
             try {
-                setIsLoading(true);
-                setErrorMessage(null);
-
-                const response = await getMyCases({
+                const response = await getCases({
                     page: 1,
                     page_size: 5,
+                    organization_id: organizationId ?? undefined,
                     sort_by: "timestamp",
                     sort_order: "desc",
                 });
 
-                setInvestigations(response.items);
+                if (isMounted) {
+                    setInvestigations(response.items);
+                    setHasError(false);
+                }
             } catch (error) {
-                console.error(
-                    "Failed to load recent investigations:",
-                    error,
-                );
-
-                setErrorMessage(
-                    "dashboard.recentInvestigations.loadError",
-                );
+                console.error("Failed to load organisation investigations:", error);
+                if (isMounted) {
+                    setHasError(true);
+                }
             } finally {
-                setIsLoading(false);
+                if (isMounted) {
+                    setIsLoading(false);
+                }
             }
         }
 
         void loadRecentInvestigations();
-    }, []);
+        return () => {
+            isMounted = false;
+        };
+    }, [organizationId]);
 
-
-    function openInvestigation(
-        caseId: string,
-    ): void {
+    function openInvestigation(caseId: string): void {
         void navigate({
             to: "/dashboard/investigations/$caseId",
-            params: {
-                caseId,
-            },
+            params: { caseId },
         });
     }
 
-
     return (
-        <section className="mt-10">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <section className="min-w-0 rounded-xl border border-[#DCE4EC] bg-white shadow-[0_6px_18px_rgba(36,59,83,0.05)]">
+            <div className="flex items-start justify-between gap-3 border-b border-[#E9EEF3] px-4 py-3.5 sm:px-5">
                 <div>
-                    <h2 className="text-xl font-semibold text-white">
-                        {t(
-                            "dashboard.recentInvestigations.title",
-                        )}
+                    <h2 className="text-sm font-semibold text-[#253A51]">
+                        {t("dashboard.attention.title")}
                     </h2>
-
-                    <p className="mt-1 text-sm text-slate-400">
-                        {t(
-                            "dashboard.recentInvestigations.subtitle",
-                        )}
+                    <p className="mt-1 text-xs text-[#64758A]">
+                        {t("dashboard.attention.subtitle")}
                     </p>
                 </div>
-
                 <button
                     type="button"
                     onClick={() => {
-                        void navigate({
-                            to: "/dashboard/investigations",
-                        });
+                        void navigate({ to: "/dashboard/investigations" });
                     }}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#205F9E] hover:underline"
                 >
-                    {t(
-                        "dashboard.recentInvestigations.viewAll",
-                    )}
-
-                    <ArrowUpRight className="h-4 w-4" />
+                    {t("dashboard.recentInvestigations.viewAll")}
+                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </button>
             </div>
 
-
             {isLoading && (
-                <Card className="mt-4">
-                    <div className="space-y-5">
-                        {Array.from({
-                            length: 3,
-                        }).map((_, index) => (
-                            <div
-                                key={index}
-                                className="space-y-3 border-b border-slate-800 pb-5 last:border-b-0 last:pb-0"
-                            >
-                                <div className="flex items-center justify-between gap-4">
-                                    <LoadingSkeleton className="h-5 w-40" />
+                <div aria-live="polite" className="flex items-center gap-2 px-5 py-8 text-sm text-[#64758A]">
+                    <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin text-[#2D78C7]" />
+                    {t("dashboard.recentInvestigations.loading")}
+                </div>
+            )}
 
-                                    <LoadingSkeleton className="h-6 w-24" />
+            {!isLoading && hasError && (
+                <div role="alert" className="px-5 py-6 text-sm text-[#9E434B]">
+                    {t("dashboard.recentInvestigations.loadError")}
+                </div>
+            )}
+
+            {!isLoading && !hasError && investigations.length === 0 && (
+                <div className="flex items-start gap-3 px-5 py-6">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#EFF4F8] text-[#607A96]">
+                        <FileSearch aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                    <div>
+                        <p className="text-sm font-semibold text-[#2B3F56]">
+                            {t("dashboard.recentInvestigations.emptyTitle")}
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-[#64758A]">
+                            {t("dashboard.recentInvestigations.emptyDescription")}
+                        </p>
+                    </div>
+                </div>
+            )}
+
+            {!isLoading && !hasError && investigations.length > 0 && (
+                <div className="divide-y divide-[#EDF1F6]">
+                    {investigations.map((investigation) => (
+                        <button
+                            key={investigation.case_id}
+                            type="button"
+                            onClick={() => openInvestigation(investigation.case_id)}
+                            className="group w-full px-4 py-4 text-left transition-colors hover:bg-[#F8FAFC] sm:px-5"
+                        >
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="text-sm font-semibold text-[#21374F] group-hover:text-[#205F9E]">
+                                            {investigation.customer_name}
+                                        </span>
+                                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold ${statusStyles[investigation.result.status]}`}>
+                                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+                                            {investigation.result.status}
+                                        </span>
+                                    </div>
+                                    <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#64758A]">
+                                        {investigation.result.next_action || investigation.result.reason}
+                                    </p>
+                                    <p className="mt-1 text-[11px] text-[#8391A2]">
+                                        {t("dashboard.recentInvestigations.case")} {investigation.case_id}
+                                    </p>
                                 </div>
-
-                                <LoadingSkeleton className="h-4 w-32" />
-
-                                <LoadingSkeleton className="h-4 w-3/4" />
+                                <time
+                                    dateTime={investigation.timestamp}
+                                    title={formatExactDate(investigation.timestamp)}
+                                    className="shrink-0 text-xs text-[#64758A]"
+                                >
+                                    {formatRelativeDate(investigation.timestamp)}
+                                </time>
                             </div>
-                        ))}
-                    </div>
-                </Card>
+                        </button>
+                    ))}
+                </div>
             )}
-
-
-            {!isLoading && errorMessage && (
-                <Card className="mt-4 border-red-900">
-                    <p className="text-red-400">
-                        {t(errorMessage)}
-                    </p>
-                </Card>
-            )}
-
-
-            {!isLoading &&
-                !errorMessage &&
-                investigations.length === 0 && (
-                    <div className="mt-4">
-                        <EmptyState
-                            title={t(
-                                "dashboard.recentInvestigations.emptyTitle",
-                            )}
-                            description={t(
-                                "dashboard.recentInvestigations.emptyDescription",
-                            )}
-                            icon={
-                                <FolderOpen className="h-10 w-10" />
-                            }
-                        />
-                    </div>
-                )}
-
-
-            {!isLoading &&
-                !errorMessage &&
-                investigations.length > 0 && (
-                    <Card className="mt-4 p-0">
-                        <div className="divide-y divide-slate-800">
-                            {investigations.map(
-                                (investigation) => (
-                                    <button
-                                        key={
-                                            investigation.case_id
-                                        }
-                                        type="button"
-                                        onClick={() => {
-                                            openInvestigation(
-                                                investigation.case_id,
-                                            );
-                                        }}
-                                        className="w-full px-6 py-5 text-left transition hover:bg-slate-800/60"
-                                    >
-                                        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                                            <div className="min-w-0">
-                                                <div className="flex flex-wrap items-center gap-3">
-                                                    <h3 className="font-semibold text-white">
-                                                        {
-                                                            investigation.customer_name
-                                                        }
-                                                    </h3>
-
-                                                    <StatusBadge
-                                                        status={
-                                                            investigation
-                                                                .result
-                                                                .status
-                                                        }
-                                                    />
-                                                </div>
-
-                                                <p className="mt-2 text-sm text-slate-400">
-                                                    {
-                                                        investigation.phone_number
-                                                    }
-                                                </p>
-
-                                                <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500">
-                                                    {
-                                                        investigation
-                                                            .result
-                                                            .reason
-                                                    }
-                                                </p>
-
-                                                <p className="mt-3 truncate text-xs text-slate-600">
-                                                    {t(
-                                                        "dashboard.recentInvestigations.case",
-                                                    )}{" "}
-                                                    {
-                                                        investigation.case_id
-                                                    }
-                                                </p>
-                                            </div>
-
-                                            <time
-                                                dateTime={
-                                                    investigation.timestamp
-                                                }
-                                                title={formatExactDate(
-                                                    investigation.timestamp,
-                                                )}
-                                                className="shrink-0 text-sm text-slate-400"
-                                            >
-                                                {formatRelativeDate(
-                                                    investigation.timestamp,
-                                                )}
-                                            </time>
-                                        </div>
-                                    </button>
-                                ),
-                            )}
-                        </div>
-                    </Card>
-                )}
         </section>
     );
 }
-
 
 export default RecentInvestigations;

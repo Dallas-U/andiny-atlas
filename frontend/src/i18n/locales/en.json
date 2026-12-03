@@ -2,6 +2,36 @@
     "dashboard": {
         "title": "Dashboard",
         "subtitle": "Investigation Dashboard",
+        "navigation": {
+            "platform": "INVESTIGATION PLATFORM",
+            "workspace": "Workspace",
+            "overview": "Overview",
+            "investigations": "Investigations",
+            "search": "Search investigations",
+            "reports": "Reports",
+            "analytics": "Analytics"
+        },
+        "supervisorWorkspace": "Supervisor workspace",
+        "greeting": "Good morning, {{name}}",
+        "overviewSubtitle": "Your organisation’s investigations and the next step to take.",
+        "footer": "Andiny Atlas · Supervisor dashboard",
+        "organizationScoped": "Cases shown follow your organisation access.",
+        "attention": {
+            "title": "Investigation requiring attention",
+            "subtitle": "Continue with the open cases in your organisation."
+        },
+        "teamWorkload": {
+            "title": "Team workload",
+            "subtitle": "Supervisor overview",
+            "unavailableTitle": "Workload data isn’t available yet",
+            "unavailableBody": "The current dashboard data does not include agent assignments, review queues, or due dates."
+        },
+        "todayFocus": {
+            "title": "Today’s focus",
+            "subtitle": "Suggested next actions",
+            "reviewCase": "Review the open technical investigation.",
+            "recordUpdate": "Record the next update in the case workflow."
+        },
         "welcomeBack": "Welcome Back",
         "email": "Email",
         "accountStatus": "Account Status",
@@ -17,6 +47,12 @@
             "title": "Investigation Statistics",
             "subtitle": "Live operational metrics from the investigation platform.",
             "loadError": "Unable to load investigation statistics.",
+            "inProgress": "In progress",
+            "activeDescription": "Open investigations across your organisation.",
+            "pendingAlert_one": "One investigation is waiting for its next step.",
+            "pendingAlert_other": "{{count}} investigations are waiting for their next step.",
+            "pendingAlertDescription": "Review its status and continue the follow-up.",
+            "openCases": "Open cases",
             "totalInvestigations": "Total Investigations",
             "totalInvestigationsDescription": "All investigation cases currently recorded.",
             "resolved": "Resolved",
@@ -99,6 +135,7 @@
         "recentInvestigations": {
             "title": "Recent Investigations",
             "subtitle": "Your latest investigation activity.",
+            "loading": "Loading organisation investigations…",
             "viewAll": "View all investigations",
             "loadError": "Unable to load recent investigations.",
             "emptyTitle": "No investigations yet",

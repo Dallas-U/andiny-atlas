@@ -2,6 +2,36 @@
     "dashboard": {
         "title": "Tableau de bord",
         "subtitle": "Tableau de bord des investigations",
+        "navigation": {
+            "platform": "PLATEFORME D’INVESTIGATION",
+            "workspace": "Espace de travail",
+            "overview": "Vue d’ensemble",
+            "investigations": "Investigations",
+            "search": "Rechercher des investigations",
+            "reports": "Rapports",
+            "analytics": "Analyses"
+        },
+        "supervisorWorkspace": "Espace superviseur",
+        "greeting": "Bonjour, {{name}}",
+        "overviewSubtitle": "Les investigations de votre organisation et la prochaine action à effectuer.",
+        "footer": "Andiny Atlas · Tableau de bord du superviseur",
+        "organizationScoped": "Les dossiers affichés respectent les accès de votre organisation.",
+        "attention": {
+            "title": "Investigation nécessitant votre attention",
+            "subtitle": "Poursuivez les investigations ouvertes de votre organisation."
+        },
+        "teamWorkload": {
+            "title": "Charge de travail de l’équipe",
+            "subtitle": "Vue superviseur",
+            "unavailableTitle": "Les données de charge de travail ne sont pas disponibles",
+            "unavailableBody": "Le tableau de bord actuel ne contient pas les affectations, les validations en attente ni les échéances."
+        },
+        "todayFocus": {
+            "title": "Priorités du jour",
+            "subtitle": "Prochaines actions suggérées",
+            "reviewCase": "Examiner l’investigation technique ouverte.",
+            "recordUpdate": "Enregistrer la prochaine mise à jour dans le dossier."
+        },
         "welcomeBack": "BON RETOUR",
         "email": "E-mail",
         "accountStatus": "Statut du compte",
@@ -17,6 +47,12 @@
             "title": "Statistiques des investigations",
             "subtitle": "Indicateurs opérationnels en temps réel de la plateforme d'investigation.",
             "loadError": "Impossible de charger les statistiques des investigations.",
+            "inProgress": "En cours",
+            "activeDescription": "Investigations ouvertes dans votre organisation.",
+            "pendingAlert_one": "Une investigation attend sa prochaine étape.",
+            "pendingAlert_other": "{{count}} investigations attendent leur prochaine étape.",
+            "pendingAlertDescription": "Vérifiez son statut et poursuivez le suivi.",
+            "openCases": "Ouvrir les dossiers",
             "totalInvestigations": "Total des investigations",
             "totalInvestigationsDescription": "Tous les dossiers d'investigation actuellement enregistrés.",
             "resolved": "Résolus",
@@ -99,6 +135,7 @@
         "recentInvestigations": {
             "title": "Investigations récentes",
             "subtitle": "Votre activité d'investigation la plus récente.",
+            "loading": "Chargement des investigations de l’organisation…",
             "viewAll": "Voir toutes les investigations",
             "loadError": "Impossible de charger les investigations récentes.",
             "emptyTitle": "Aucune investigation pour le moment",

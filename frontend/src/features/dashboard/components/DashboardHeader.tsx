@@ -6,37 +6,56 @@ import LanguageSelector from "../../../shared/i18n/LanguageSelector";
 
 function DashboardHeader() {
     const navigate = useNavigate();
-    const { logout } = useAuth();
+    const { currentUser, logout } = useAuth();
     const { t } = useTranslation();
 
     function handleLogout(): void {
         logout();
-
         void navigate({
             to: "/",
             replace: true,
         });
     }
 
+    const configuredEnvironment = import.meta.env.VITE_APP_ENV;
+    const environmentKey =
+        configuredEnvironment === "staging" ||
+        configuredEnvironment === "development" ||
+        configuredEnvironment === "production"
+            ? configuredEnvironment
+            : import.meta.env.DEV
+              ? "development"
+              : "production";
+    const initials = currentUser?.full_name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase() ?? "AT";
+
     return (
-        <header className="flex items-center justify-between border-b border-slate-800 pb-6">
-            <div>
-                <h1 className="text-3xl font-bold text-white">
-                    {t("dashboard.title")}
-                </h1>
+        <header className="flex min-h-12 items-center justify-between gap-4 border-b border-[#DCE4EC] bg-white px-4 py-2.5 sm:px-7">
+            <p className="min-w-0 truncate text-xs text-[#64758A]">
+                {t("dashboard.title")} <span className="px-1.5 text-[#A0ACB9]">/</span>
+                <span className="font-medium text-[#1C2D42]">
+                    {t("dashboard.navigation.overview")}
+                </span>
+            </p>
 
-                <p className="mt-1 text-sm text-slate-400">
-                    {t("dashboard.subtitle")}
-                </p>
-            </div>
-
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F6ED] px-2.5 py-1 text-[10px] font-semibold text-[#2C7A53]">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+                    {t(`dashboard.systemStatus.${environmentKey}`)}
+                </span>
                 <LanguageSelector />
-
+                <span aria-label={currentUser?.full_name} className="grid h-7 w-7 place-items-center rounded-full bg-[#EAF3FC] text-[10px] font-bold text-[#205F9E]">
+                    {initials}
+                </span>
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+                    className="rounded-md border border-[#CCD8E4] px-2.5 py-1.5 text-[11px] font-medium text-[#40546D] transition-colors hover:bg-[#F3F6FA]"
                 >
                     {t("auth.signOut")}
                 </button>

@@ -2,6 +2,36 @@
     "dashboard": {
         "title": "Panel de control",
         "subtitle": "Panel de investigaciones",
+        "navigation": {
+            "platform": "PLATAFORMA DE INVESTIGACIÓN",
+            "workspace": "Espacio de trabajo",
+            "overview": "Resumen",
+            "investigations": "Investigaciones",
+            "search": "Buscar investigaciones",
+            "reports": "Informes",
+            "analytics": "Analítica"
+        },
+        "supervisorWorkspace": "Espacio del supervisor",
+        "greeting": "Buenos días, {{name}}",
+        "overviewSubtitle": "Las investigaciones de tu organización y el siguiente paso que debes dar.",
+        "footer": "Andiny Atlas · Panel del supervisor",
+        "organizationScoped": "Los casos mostrados respetan el acceso de tu organización.",
+        "attention": {
+            "title": "Investigación que requiere atención",
+            "subtitle": "Continúa con las investigaciones abiertas de tu organización."
+        },
+        "teamWorkload": {
+            "title": "Carga de trabajo del equipo",
+            "subtitle": "Vista del supervisor",
+            "unavailableTitle": "Los datos de carga de trabajo no están disponibles",
+            "unavailableBody": "El panel actual no incluye asignaciones de agentes, revisiones pendientes ni fechas límite."
+        },
+        "todayFocus": {
+            "title": "Prioridades de hoy",
+            "subtitle": "Próximas acciones sugeridas",
+            "reviewCase": "Revisa la investigación técnica abierta.",
+            "recordUpdate": "Registra la siguiente actualización en el flujo del caso."
+        },
         "welcomeBack": "BIENVENIDO DE NUEVO",
         "email": "Correo electrónico",
         "accountStatus": "Estado de la cuenta",
@@ -17,6 +47,12 @@
             "title": "Estadísticas de investigaciones",
             "subtitle": "Métricas operativas en tiempo real de la plataforma de investigación.",
             "loadError": "No se pudieron cargar las estadísticas de investigaciones.",
+            "inProgress": "En curso",
+            "activeDescription": "Investigaciones abiertas en tu organización.",
+            "pendingAlert_one": "Una investigación espera su siguiente paso.",
+            "pendingAlert_other": "{{count}} investigaciones esperan su siguiente paso.",
+            "pendingAlertDescription": "Revisa su estado y continúa el seguimiento.",
+            "openCases": "Abrir casos",
             "totalInvestigations": "Total de investigaciones",
             "totalInvestigationsDescription": "Todos los casos de investigación registrados actualmente.",
             "resolved": "Resueltos",
@@ -99,6 +135,7 @@
         "recentInvestigations": {
             "title": "Investigaciones recientes",
             "subtitle": "Tu actividad de investigación más reciente.",
+            "loading": "Cargando investigaciones de la organización…",
             "viewAll": "Ver todas las investigaciones",
             "loadError": "No se pudieron cargar las investigaciones recientes.",
             "emptyTitle": "Aún no hay investigaciones",

@@ -30,15 +30,15 @@ function LanguageSelector() {
 
     return (
         <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900">
-                <Languages className="h-4 w-4 text-slate-300" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCE4EC] bg-white">
+                <Languages aria-hidden="true" className="h-4 w-4 text-[#52749A]" />
             </div>
 
             <select
                 value={i18n.language}
                 onChange={handleLanguageChange}
                 aria-label="Select language"
-                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none transition hover:border-slate-500 focus:border-slate-400"
+                className="rounded-lg border border-[#DCE4EC] bg-white px-2.5 py-1.5 text-xs text-[#2D4057] outline-none transition hover:border-[#AFC1D3] focus:border-[#2D78C7]"
             >
                 {languages.map((language) => (
                     <option
