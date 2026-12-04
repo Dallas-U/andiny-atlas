@@ -19,8 +19,10 @@ import {
 import type {
     InvestigationAnalyticsResponse,
 } from "../types/analytics.types";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 function AnalyticsPage() {
+    const text = useUiText();
     const [analytics, setAnalytics] =
         useState<InvestigationAnalyticsResponse | null>(
             null,
@@ -52,7 +54,7 @@ function AnalyticsPage() {
             );
 
             setErrorMessage(
-                "Unable to load analytics.",
+                text("Unable to load analytics."),
             );
         } finally {
             setIsLoading(false);

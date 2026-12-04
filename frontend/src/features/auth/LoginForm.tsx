@@ -6,6 +6,7 @@ import { saveToken } from "../../shared/auth/tokenStorage";
 import { login } from "./auth.api";
 import { loginSchema, type LoginFormData } from "./auth.schema";
 import { useNavigate } from "@tanstack/react-router";
+import { useUiText } from "../../shared/i18n/useUiText";
 
 function LoginForm() {
     const {
@@ -21,6 +22,7 @@ function LoginForm() {
     });
 
     const navigate = useNavigate();
+    const text = useUiText();
 
     const { refreshAuthState } = useAuth();
 
@@ -47,21 +49,21 @@ function LoginForm() {
                     htmlFor="email"
                     className="mb-2 block text-sm font-medium text-slate-200"
                 >
-                    Email address
+                    {text("Email address")}
                 </label>
 
                 <input
                     id="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="name@example.com"
+                    placeholder={text("name@example.com")}
                     {...register("email")}
                     className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-slate-500"
                 />
 
                 {errors.email && (
                     <p className="mt-2 text-sm text-red-400">
-                        {errors.email.message}
+                        {text(errors.email.message ?? "")}
                     </p>
                 )}
             </div>
@@ -71,21 +73,21 @@ function LoginForm() {
                     htmlFor="password"
                     className="mb-2 block text-sm font-medium text-slate-200"
                 >
-                    Password
+                    {text("Password")}
                 </label>
 
                 <input
                     id="password"
                     type="password"
                     autoComplete="current-password"
-                    placeholder="Enter your password"
+                    placeholder={text("Enter your password")}
                     {...register("password")}
                     className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-slate-500"
                 />
 
                 {errors.password && (
                     <p className="mt-2 text-sm text-red-400">
-                        {errors.password.message}
+                        {text(errors.password.message ?? "")}
                     </p>
                 )}
             </div>
@@ -94,7 +96,7 @@ function LoginForm() {
                 type="submit"
                 className="w-full rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 transition hover:bg-slate-200"
             >
-                Sign in
+                {text("Sign in")}
             </button>
         </form>
     );

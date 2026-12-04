@@ -10,6 +10,7 @@ import {
     formatExactDate,
     formatRelativeDate,
 } from "../../../shared/utils/date";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 interface InvestigationHistoryProps {
     caseId: string;
@@ -18,6 +19,7 @@ interface InvestigationHistoryProps {
 function InvestigationHistory({
     caseId,
 }: InvestigationHistoryProps) {
+    const text = useUiText();
     const [history, setHistory] = useState<CaseHistoryResponse[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] =
@@ -31,7 +33,7 @@ function InvestigationHistory({
                 setHistory(response);
             } catch (error) {
                 console.error("Failed to load investigation history:", error);
-                setErrorMessage("Unable to load investigation history.");
+                setErrorMessage(text("Unable to load investigation history."));
             } finally {
                 setIsLoading(false);
             }
@@ -44,7 +46,7 @@ function InvestigationHistory({
         return (
             <section className="mt-8 rounded-xl border border-slate-800 bg-slate-900 p-6">
                 <p className="text-slate-400">
-                    Loading investigation history...
+                    {text("Loading investigation history...")}
                 </p>
             </section>
         );
@@ -62,8 +64,8 @@ function InvestigationHistory({
         return (
             <div className="mt-8">
                 <EmptyState
-                    title="No history entries"
-                    description="Audit entries will appear here after this investigation is updated."
+                    title={text("No history entries")}
+                    description={text("Audit entries will appear here after this investigation is updated.")}
                     icon={<History className="h-10 w-10" />}
                 />
             </div>
@@ -74,11 +76,11 @@ function InvestigationHistory({
         <section className="mt-8 rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Investigation History
+                    {text("Investigation History")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Immutable audit entries recorded for this case.
+                    {text("Immutable audit entries recorded for this case.")}
                 </p>
             </div>
 
@@ -91,7 +93,7 @@ function InvestigationHistory({
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div>
                                 <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-                                    Previous status
+                                    {text("Previous status")}
                                 </p>
 
                                 <div className="mt-2">
@@ -111,28 +113,28 @@ function InvestigationHistory({
                         <div className="mt-5 grid gap-5 sm:grid-cols-2">
                             <div>
                                 <h3 className="text-sm font-medium text-slate-500">
-                                    Reason
+                                    {text("Reason")}
                                 </h3>
 
                                 <p className="mt-2 leading-7 text-slate-200">
-                                    {entry.reason}
+                                    {text(entry.reason)}
                                 </p>
                             </div>
 
                             <div>
                                 <h3 className="text-sm font-medium text-slate-500">
-                                    Next action
+                                    {text("Next action")}
                                 </h3>
 
                                 <p className="mt-2 leading-7 text-slate-200">
-                                    {entry.next_action}
+                                    {text(entry.next_action)}
                                 </p>
                             </div>
                         </div>
 
                         <div className="mt-5 border-t border-slate-800 pt-4">
                             <p className="text-sm text-slate-500">
-                                Changed by
+                                {text("Changed by")}
                             </p>
 
                             <p className="mt-1 break-all text-sm text-slate-300">

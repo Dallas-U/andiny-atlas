@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { useToast } from "../../../shared/feedback/ToastContext";
+import { useUiText } from "../../../shared/i18n/useUiText";
 import { updateCase } from "../api/investigation.api";
 import {
     updateCaseSchema,
@@ -20,6 +21,7 @@ function EditInvestigationForm({
     onUpdated,
 }: EditInvestigationFormProps) {
     const { showToast } = useToast();
+    const text = useUiText();
 
     const {
         register,
@@ -56,14 +58,14 @@ function EditInvestigationForm({
 
             showToast({
                 type: "success",
-                message: "Investigation updated successfully.",
+                message: text("Investigation updated successfully."),
             });
         } catch (error) {
             console.error("Failed to update investigation:", error);
 
             showToast({
                 type: "error",
-                message: "Unable to update the investigation. Please try again.",
+                message: text("Unable to update the investigation. Please try again."),
             });
         }
     };
@@ -72,11 +74,11 @@ function EditInvestigationForm({
         <section className="mt-8 rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Update Investigation
+                    {text("Update Investigation")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Change the current status, reason, and next action for this case.
+                    {text("Change the current status, reason, and next action for this case.")}
                 </p>
             </div>
 
@@ -89,7 +91,7 @@ function EditInvestigationForm({
                         htmlFor="status"
                         className="mb-2 block text-sm font-medium text-slate-200"
                     >
-                        Status
+                        {text("Status")}
                     </label>
 
                     <select
@@ -97,12 +99,12 @@ function EditInvestigationForm({
                         {...register("status")}
                         className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-slate-500"
                     >
-                        <option value="Resolved">Resolved</option>
-                        <option value="Waiting">Waiting</option>
+                        <option value="Resolved">{text("Resolved")}</option>
+                        <option value="Waiting">{text("Waiting")}</option>
                         <option value="Technical Investigation">
-                            Technical Investigation
+                            {text("Technical Investigation")}
                         </option>
-                        <option value="Escalated">Escalated</option>
+                        <option value="Escalated">{text("Escalated")}</option>
                     </select>
 
                     {errors.status && (
@@ -117,7 +119,7 @@ function EditInvestigationForm({
                         htmlFor="reason"
                         className="mb-2 block text-sm font-medium text-slate-200"
                     >
-                        Reason
+                        {text("Reason")}
                     </label>
 
                     <textarea
@@ -140,7 +142,7 @@ function EditInvestigationForm({
                         htmlFor="next_action"
                         className="mb-2 block text-sm font-medium text-slate-200"
                     >
-                        Next action
+                        {text("Next action")}
                     </label>
 
                     <textarea
@@ -163,7 +165,7 @@ function EditInvestigationForm({
                     disabled={isSubmitting}
                     className="w-full rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    {isSubmitting ? "Saving changes..." : "Save changes"}
+                    {isSubmitting ? text("Saving changes...") : text("Save changes")}
                 </button>
             </form>
         </section>

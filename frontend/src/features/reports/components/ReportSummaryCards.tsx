@@ -1,4 +1,5 @@
 import Card from "../../../shared/components/Card";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type { InvestigationReportSummary } from "../types/report.types";
 
@@ -32,12 +33,13 @@ const cards = [
 function ReportSummaryCards({
     summary,
 }: ReportSummaryCardsProps) {
+    const text = useUiText();
     return (
         <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
             {cards.map((card) => (
                 <Card key={card.key}>
                     <p className="text-sm font-medium text-slate-400">
-                        {card.label}
+                        {text(card.label)}
                     </p>
 
                     <p className="mt-4 text-3xl font-bold text-white">

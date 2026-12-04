@@ -12,6 +12,7 @@ import { exportReportToExcel } from "../../exports/utils/reportExcelExport";
 import { exportReportToPdf } from "../../exports/utils/reportPdfExport";
 
 import { getInvestigationSummaryReport } from "../api/reports.api";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type {
     InvestigationReportResponse,
@@ -22,6 +23,7 @@ import type {
 } from "../schema/report.schema";
 
 function ReportsPage() {
+    const text = useUiText();
     const [report, setReport] =
         useState<InvestigationReportResponse | null>(
             null,
@@ -53,7 +55,7 @@ function ReportsPage() {
             );
 
             setErrorMessage(
-                "Unable to generate report.",
+                text("Unable to generate report."),
             );
         } finally {
             setIsLoading(false);
@@ -106,7 +108,7 @@ function ReportsPage() {
                                 disabled={report.items.length === 0}
                                 className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:border-slate-600 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Export CSV
+                                {text("Export CSV")}
                             </button>
 
                             <button
@@ -117,7 +119,7 @@ function ReportsPage() {
                                 disabled={report.items.length === 0}
                                 className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:border-slate-600 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Export Excel
+                                {text("Export Excel")}
                             </button>
 
                             <button
@@ -128,7 +130,7 @@ function ReportsPage() {
                                 disabled={report.items.length === 0}
                                 className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Export PDF
+                                {text("Export PDF")}
                             </button>
                         </div>
 

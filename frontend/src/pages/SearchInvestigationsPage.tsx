@@ -4,10 +4,12 @@ import { useNavigate } from "@tanstack/react-router";
 import BackButton from "../shared/components/BackButton";
 import SearchInvestigations from "../features/investigation/components/SearchInvestigations";
 import { useAuth } from "../shared/auth/AuthContext";
+import { useUiText } from "../shared/i18n/useUiText";
 
 function SearchInvestigationsPage() {
     const navigate = useNavigate();
     const { currentUser, isLoadingUser } = useAuth();
+    const text = useUiText();
 
     const canSearchAllCases =
         currentUser?.role === "supervisor" ||
@@ -33,7 +35,7 @@ function SearchInvestigationsPage() {
             <main className="min-h-screen bg-slate-950 px-10 py-8">
                 <div className="mx-auto max-w-7xl">
                     <p className="text-slate-400">
-                        Verifying access permissions...
+                        {text("Verifying access permissions...")}
                     </p>
                 </div>
             </main>
@@ -45,7 +47,7 @@ function SearchInvestigationsPage() {
             <main className="min-h-screen bg-slate-950 px-10 py-8">
                 <div className="mx-auto max-w-7xl">
                     <p className="text-slate-400">
-                        Redirecting to your dashboard...
+                        {text("Redirecting to your dashboard...")}
                     </p>
                 </div>
             </main>
@@ -61,11 +63,11 @@ function SearchInvestigationsPage() {
 
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold text-white">
-                        Search Investigations
+                        {text("Search Investigations")}
                     </h1>
 
                     <p className="mt-2 text-slate-400">
-                        Search and review investigation cases across your organisation, subject to your access permissions.
+                        {text("Search and review investigation cases across your organisation, subject to your access permissions.")}
                     </p>
                 </div>
 

@@ -4,6 +4,7 @@ import BackButton from "../../../shared/components/BackButton";
 import Card from "../../../shared/components/Card";
 import LoadingSkeleton from "../../../shared/components/LoadingSkeleton";
 import PageHeader from "../../../shared/components/PageHeader";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import OrganizationProvisioningForm from "../components/OrganizationProvisioningForm";
 import { listOrganizations } from "../api/organization.api";
@@ -14,6 +15,7 @@ import type {
 
 
 function OrganizationAdministrationPage() {
+    const text = useUiText();
     const [
         organizations,
         setOrganizations,
@@ -56,7 +58,7 @@ function OrganizationAdministrationPage() {
 
                 <PageHeader
                     title="Organization Administration"
-                    description="Platform-level customer organization provisioning and tenant management."
+                    description={text("Platform-level customer organization provisioning and tenant management.")}
                 />
 
 
@@ -74,11 +76,11 @@ function OrganizationAdministrationPage() {
                         <Card className="overflow-hidden">
                             <div className="border-b border-slate-800 px-6 py-4">
                                 <h2 className="text-lg font-semibold text-white">
-                                    Customer Organizations
+                                    {text("Customer Organizations")}
                                 </h2>
 
                                 <p className="mt-1 text-sm text-slate-400">
-                                    Organizations currently registered on the platform.
+                                    {text("Organizations currently registered on the platform.")}
                                 </p>
                             </div>
 
@@ -88,23 +90,23 @@ function OrganizationAdministrationPage() {
                                     <thead className="bg-slate-900">
                                         <tr>
                                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                Organization
+                                                {text("Organization")}
                                             </th>
 
                                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                Code
+                                                {text("Code")}
                                             </th>
 
                                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                Industry
+                                                {text("Industry")}
                                             </th>
 
                                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                Contact
+                                                {text("Contact")}
                                             </th>
 
                                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                Status
+                                                {text("Status")}
                                             </th>
                                         </tr>
                                     </thead>
@@ -151,8 +153,8 @@ function OrganizationAdministrationPage() {
                                                             }
                                                         >
                                                             {organization.is_active
-                                                                ? "Active"
-                                                                : "Inactive"}
+                                                                ? text("Active")
+                                                                : text("Inactive")}
                                                         </span>
                                                     </td>
                                                 </tr>
@@ -165,7 +167,7 @@ function OrganizationAdministrationPage() {
                                                     colSpan={5}
                                                     className="px-6 py-10 text-center text-sm text-slate-500"
                                                 >
-                                                    No customer organizations have been provisioned yet.
+                                                    {text("No customer organizations have been provisioned yet.")}
                                                 </td>
                                             </tr>
                                         )}

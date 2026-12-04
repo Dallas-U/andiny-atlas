@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import type { InvestigationAnalyticsQuery } from "../api/analytics.api";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 interface AnalyticsFiltersProps {
     onApply: (
@@ -31,6 +32,7 @@ function AnalyticsFilters({
     onApply,
     isLoading = false,
 }: AnalyticsFiltersProps) {
+    const text = useUiText();
     const [filters, setFilters] =
         useState<InvestigationAnalyticsQuery>({
             start_date: thirtyDaysAgo(),
@@ -59,12 +61,11 @@ function AnalyticsFilters({
         <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div>
                 <h2 className="text-lg font-semibold text-white">
-                    Analytics Filters
+                    {text("Analytics Filters")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Select the period and grouping interval
-                    for investigation analytics.
+                    {text("Select the period and grouping interval for investigation analytics.")}
                 </p>
             </div>
 
@@ -77,7 +78,7 @@ function AnalyticsFilters({
                         htmlFor="analytics_start_date"
                         className="mb-2 block text-sm text-slate-400"
                     >
-                        Start Date
+                        {text("Start Date")}
                     </label>
 
                     <input
@@ -100,7 +101,7 @@ function AnalyticsFilters({
                         htmlFor="analytics_end_date"
                         className="mb-2 block text-sm text-slate-400"
                     >
-                        End Date
+                        {text("End Date")}
                     </label>
 
                     <input
@@ -123,7 +124,7 @@ function AnalyticsFilters({
                         htmlFor="analytics_interval"
                         className="mb-2 block text-sm text-slate-400"
                     >
-                        Interval
+                        {text("Interval")}
                     </label>
 
                     <select
@@ -137,9 +138,9 @@ function AnalyticsFilters({
                         }}
                         className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-slate-500"
                     >
-                        <option value="day">Daily</option>
-                        <option value="week">Weekly</option>
-                        <option value="month">Monthly</option>
+                        <option value="day">{text("Daily")}</option>
+                        <option value="week">{text("Weekly")}</option>
+                        <option value="month">{text("Monthly")}</option>
                     </select>
                 </div>
 
@@ -150,8 +151,8 @@ function AnalyticsFilters({
                         className="w-full rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading
-                            ? "Loading analytics..."
-                            : "Apply Filters"}
+                            ? text("Loading analytics...")
+                            : text("Apply Filters")}
                     </button>
                 </div>
             </form>

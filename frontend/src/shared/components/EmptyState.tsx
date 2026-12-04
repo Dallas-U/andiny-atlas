@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useUiText } from "../i18n/useUiText";
 
 interface EmptyStateProps {
     title: string;
@@ -11,6 +12,8 @@ function EmptyState({
     description,
     icon,
 }: EmptyStateProps) {
+    const text = useUiText();
+
     return (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-900 px-8 py-14 text-center">
             {icon && (
@@ -20,11 +23,11 @@ function EmptyState({
             )}
 
             <h3 className="text-lg font-semibold text-white">
-                {title}
+                {text(title)}
             </h3>
 
             <p className="mt-2 max-w-md text-sm leading-6 text-slate-400">
-                {description}
+                {text(description)}
             </p>
         </div>
     );

@@ -1,6 +1,7 @@
 import type {
     EnterpriseKpis,
 } from "../api/organizationAnalytics.api";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 interface ExecutiveKpiCardsProps {
     kpis: EnterpriseKpis;
@@ -19,10 +20,11 @@ function KpiCard({
     description,
     valueClassName = "text-white",
 }: KpiCardProps) {
+    const text = useUiText();
     return (
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
             <p className="text-sm font-medium text-slate-400">
-                {label}
+                {text(label)}
             </p>
 
             <p
@@ -32,7 +34,7 @@ function KpiCard({
             </p>
 
             <p className="mt-2 text-xs text-slate-500">
-                {description}
+                {text(description)}
             </p>
         </div>
     );
@@ -41,16 +43,16 @@ function KpiCard({
 function ExecutiveKpiCards({
     kpis,
 }: ExecutiveKpiCardsProps) {
+    const text = useUiText();
     return (
         <section>
             <div className="mb-5">
                 <h2 className="text-lg font-semibold text-white">
-                    Executive Performance
+                    {text("Executive Performance")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Organization-level investigation performance
-                    and resolution indicators.
+                    {text("Organization-level investigation performance and resolution indicators.")}
                 </p>
             </div>
 

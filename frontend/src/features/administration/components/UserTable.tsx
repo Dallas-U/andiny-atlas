@@ -7,6 +7,8 @@ import type {
 import type {
     Organization,
 } from "../../organizations/types/organization.types";
+import { useUiText } from "../../../shared/i18n/useUiText";
+import i18n from "../../../i18n";
 
 interface UserTableProps {
     users: AdminUser[];
@@ -30,21 +32,22 @@ function UserTable({
     onDeactivate,
     onChangeRole,
 }: UserTableProps) {
+    const text = useUiText();
     function formatRole(
         role: AdminUser["role"],
     ): string {
         switch (role) {
             case "super_admin":
-                return "Super Admin";
+                return text("Super Admin");
 
             case "admin":
-                return "Admin";
+                return text("Admin");
 
             case "supervisor":
-                return "Supervisor";
+                return text("Supervisor");
 
             case "agent":
-                return "Agent";
+                return text("Agent");
 
             default:
                 return role;
@@ -55,7 +58,7 @@ function UserTable({
         organizationId: string | null | undefined,
     ): string {
         if (!organizationId) {
-            return "Platform";
+            return text("Platform");
         }
 
         const organization = organizations.find(
@@ -75,27 +78,27 @@ function UserTable({
                 <thead className="bg-slate-900">
                     <tr>
                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                            User
+                            {text("User")}
                         </th>
 
                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                            Role
+                            {text("Role")}
                         </th>
 
                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                            Organization
+                            {text("Organization")}
                         </th>
 
                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                            Status
+                            {text("Status")}
                         </th>
 
                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                            Created
+                            {text("Created")}
                         </th>
 
                         <th className="px-6 py-3 text-right text-xs font-medium uppercase tracking-wide text-slate-400">
-                            Actions
+                            {text("Actions")}
                         </th>
                     </tr>
                 </thead>
@@ -129,7 +132,7 @@ function UserTable({
 
                                     {isSelf && (
                                         <div className="mt-1 text-xs text-slate-600">
-                                            Current user
+                                            {text("Current user")}
                                         </div>
                                     )}
                                 </td>
@@ -148,15 +151,15 @@ function UserTable({
                                             className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none transition focus:border-slate-500"
                                         >
                                             <option value="agent">
-                                                Agent
+                                                {text("Agent")}
                                             </option>
 
                                             <option value="supervisor">
-                                                Supervisor
+                                                {text("Supervisor")}
                                             </option>
 
                                             <option value="admin">
-                                                Admin
+                                                {text("Admin")}
                                             </option>
                                         </select>
                                     ) : (
@@ -183,7 +186,7 @@ function UserTable({
                                 <td className="px-6 py-4 text-sm text-slate-400">
                                     {new Date(
                                         user.created_at,
-                                    ).toLocaleDateString()}
+                                    ).toLocaleDateString(i18n.resolvedLanguage === "fr" ? "fr-FR" : i18n.resolvedLanguage === "es" ? "es-ES" : "en-GB")}
                                 </td>
 
                                 <td className="px-6 py-4 text-right">
@@ -206,14 +209,14 @@ function UserTable({
                                             className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
                                         >
                                             {user.is_active
-                                                ? "Deactivate"
-                                                : "Activate"}
+                                                ? text("Deactivate")
+                                                : text("Activate")}
                                         </button>
                                     )}
 
                                     {isSelf && (
                                         <span className="text-xs text-slate-600">
-                                            No self-management
+                                            {text("No self-management")}
                                         </span>
                                     )}
                                 </td>
@@ -225,7 +228,7 @@ function UserTable({
 
             {users.length === 0 && (
                 <div className="px-6 py-12 text-center text-sm text-slate-500">
-                    No users found.
+                    {text("No users found.")}
                 </div>
             )}
         </div>

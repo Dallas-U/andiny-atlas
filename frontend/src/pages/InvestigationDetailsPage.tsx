@@ -13,6 +13,7 @@ import type { CaseResponse } from "../features/investigation/types/investigation
 import Card from "../shared/components/Card";
 import PageHeader from "../shared/components/PageHeader";
 import { useAuth } from "../shared/auth/AuthContext";
+import { useUiText } from "../shared/i18n/useUiText";
 
 function InvestigationDetailsPage() {
     const { caseId } = useParams({
@@ -20,6 +21,7 @@ function InvestigationDetailsPage() {
     });
 
     const { currentUser, isLoadingUser } = useAuth();
+    const text = useUiText();
 
     const [investigation, setInvestigation] =
         useState<CaseResponse | null>(null);
@@ -49,7 +51,7 @@ function InvestigationDetailsPage() {
                 );
 
                 setErrorMessage(
-                    "Unable to load this investigation.",
+                    text("Unable to load this investigation."),
                 );
             } finally {
                 setIsLoading(false);
@@ -88,13 +90,13 @@ function InvestigationDetailsPage() {
                 <div className="mb-8">
                     <BackButton
                         to="/dashboard/investigations"
-                        label="Back to investigations"
+                        label={text("Back to investigations")}
                     />
                 </div>
 
                 <PageHeader
-                    title="Investigation Details"
-                    description="Review the current investigation, update its outcome, and inspect its immutable audit history."
+                    title={text("Investigation Details")}
+                    description={text("Review the current investigation, update its outcome, and inspect its immutable audit history.")}
                 />
 
                 <div className="mt-8 space-y-8">
@@ -114,7 +116,7 @@ function InvestigationDetailsPage() {
                             <Card className="border-red-900">
                                 <p className="text-red-400">
                                     {errorMessage ??
-                                        "Unable to load this investigation."}
+                                        text("Unable to load this investigation.")}
                                 </p>
                             </Card>
                         )}

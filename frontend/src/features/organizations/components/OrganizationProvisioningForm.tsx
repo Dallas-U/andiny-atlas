@@ -10,6 +10,7 @@ import {
 import type {
     ProvisionCustomerOrganizationRequest,
 } from "../types/organization.types";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 
 interface OrganizationProvisioningFormProps {
@@ -31,6 +32,7 @@ const initialForm: ProvisionCustomerOrganizationRequest = {
 function OrganizationProvisioningForm({
     onSuccess,
 }: OrganizationProvisioningFormProps) {
+    const text = useUiText();
     const [form, setForm] = useState(initialForm);
 
     const [isSubmitting, setIsSubmitting] =
@@ -68,7 +70,7 @@ function OrganizationProvisioningForm({
                 await provisionCustomerOrganization(form);
 
             setSuccess(
-                `Organization "${response.organization_name}" was successfully provisioned with administrator ${response.admin_email}.`,
+                text('Organization "{{organization}}" was successfully provisioned with administrator {{email}}.', { organization: response.organization_name, email: response.admin_email }),
             );
 
             setForm(initialForm);
@@ -81,7 +83,7 @@ function OrganizationProvisioningForm({
             );
 
             setError(
-                "Unable to provision the organization. Please verify the information and try again.",
+                text("Unable to provision the organization. Please verify the information and try again."),
             );
         } finally {
             setIsSubmitting(false);
@@ -93,12 +95,11 @@ function OrganizationProvisioningForm({
         <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
             <div className="mb-6">
                 <h2 className="text-lg font-semibold text-white">
-                    Provision Customer Organization
+                    {text("Provision Customer Organization")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Create a new customer tenant and its initial
-                    Customer Administrator.
+                    {text("Create a new customer tenant and its initial Customer Administrator.")}
                 </p>
             </div>
 
@@ -123,12 +124,12 @@ function OrganizationProvisioningForm({
             >
                 <div>
                     <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-300">
-                        Organization
+                        {text("Organization")}
                     </h3>
 
                     <div className="mt-4 grid gap-5 md:grid-cols-2">
                         <Field
-                            label="Organization name"
+                            label={text("Organization name")}
                             value={form.organization_name}
                             onChange={(value) =>
                                 updateField(
@@ -140,7 +141,7 @@ function OrganizationProvisioningForm({
                         />
 
                         <Field
-                            label="Organization code"
+                            label={text("Organization code")}
                             value={form.organization_code}
                             onChange={(value) =>
                                 updateField(
@@ -152,7 +153,7 @@ function OrganizationProvisioningForm({
                         />
 
                         <Field
-                            label="Industry"
+                            label={text("Industry")}
                             value={form.industry}
                             onChange={(value) =>
                                 updateField(
@@ -164,7 +165,7 @@ function OrganizationProvisioningForm({
                         />
 
                         <Field
-                            label="Contact email"
+                            label={text("Contact email")}
                             type="email"
                             value={form.contact_email}
                             onChange={(value) =>
@@ -181,12 +182,12 @@ function OrganizationProvisioningForm({
 
                 <div>
                     <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-300">
-                        Initial Customer Administrator
+                        {text("Initial Customer Administrator")}
                     </h3>
 
                     <div className="mt-4 grid gap-5 md:grid-cols-2">
                         <Field
-                            label="Full name"
+                            label={text("Full name")}
                             value={form.admin_full_name}
                             onChange={(value) =>
                                 updateField(
@@ -198,7 +199,7 @@ function OrganizationProvisioningForm({
                         />
 
                         <Field
-                            label="Email"
+                            label={text("Email")}
                             type="email"
                             value={form.admin_email}
                             onChange={(value) =>
@@ -211,7 +212,7 @@ function OrganizationProvisioningForm({
                         />
 
                         <Field
-                            label="Initial password"
+                            label={text("Initial password")}
                             type="password"
                             value={form.admin_password}
                             onChange={(value) =>
@@ -233,8 +234,8 @@ function OrganizationProvisioningForm({
                         className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isSubmitting
-                            ? "Provisioning..."
-                            : "Provision Organization"}
+                            ? text("Provisioning...")
+                            : text("Provision Organization")}
                     </button>
                 </div>
             </form>

@@ -8,6 +8,7 @@ import {
     formatExactDate,
     formatRelativeDate,
 } from "../../../shared/utils/date";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import { getCases } from "../api/investigation.api";
 import type {
@@ -33,6 +34,7 @@ const EMPTY_FILTERS: SearchFilters = {
 
 function SearchInvestigations() {
     const navigate = useNavigate();
+    const text = useUiText();
 
     const [cases, setCases] = useState<CaseResponse[]>([]);
     const [metadata, setMetadata] =
@@ -94,7 +96,7 @@ function SearchInvestigations() {
                     setCases([]);
                     setMetadata(null);
                     setErrorMessage(
-                        "Unable to search investigations. Please try again.",
+                        text("Unable to search investigations. Please try again."),
                     );
                 }
             } finally {
@@ -141,7 +143,7 @@ function SearchInvestigations() {
         return (
             <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
                 <p className="text-slate-400">
-                    Loading organisation investigations...
+                    {text("Loading organisation investigations...")}
                 </p>
             </section>
         );
@@ -155,11 +157,11 @@ function SearchInvestigations() {
             >
                 <div className="mb-5">
                     <h2 className="text-lg font-semibold text-white">
-                        Search and filter cases
+                        {text("Search and filter cases")}
                     </h2>
 
                     <p className="mt-1 text-sm text-slate-400">
-                        Find investigations across your organisation.
+                        {text("Find investigations across your organisation.")}
                     </p>
                 </div>
 
@@ -169,7 +171,7 @@ function SearchInvestigations() {
                             htmlFor="search-customer"
                             className="mb-2 block text-sm font-medium text-slate-300"
                         >
-                            Customer name
+                            {text("Customer name")}
                         </label>
 
                         <input
@@ -182,7 +184,7 @@ function SearchInvestigations() {
                                     customer_name: event.target.value,
                                 }))
                             }
-                            placeholder="Enter customer name"
+                            placeholder={text("Enter customer name")}
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
                         />
                     </div>
@@ -192,7 +194,7 @@ function SearchInvestigations() {
                             htmlFor="search-phone"
                             className="mb-2 block text-sm font-medium text-slate-300"
                         >
-                            Phone number
+                            {text("Phone number")}
                         </label>
 
                         <input
@@ -205,7 +207,7 @@ function SearchInvestigations() {
                                     phone_number: event.target.value,
                                 }))
                             }
-                            placeholder="Enter phone number"
+                            placeholder={text("Enter phone number")}
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
                         />
                     </div>
@@ -215,7 +217,7 @@ function SearchInvestigations() {
                             htmlFor="search-status"
                             className="mb-2 block text-sm font-medium text-slate-300"
                         >
-                            Investigation status
+                            {text("Investigation status")}
                         </label>
 
                         <select
@@ -231,13 +233,13 @@ function SearchInvestigations() {
                             }
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
                         >
-                            <option value="">All statuses</option>
-                            <option value="Resolved">Resolved</option>
-                            <option value="Waiting">Waiting</option>
+                            <option value="">{text("All statuses")}</option>
+                            <option value="Resolved">{text("Resolved")}</option>
+                            <option value="Waiting">{text("Waiting")}</option>
                             <option value="Technical Investigation">
-                                Technical Investigation
+                                {text("Technical Investigation")}
                             </option>
-                            <option value="Escalated">Escalated</option>
+                            <option value="Escalated">{text("Escalated")}</option>
                         </select>
                     </div>
                 </div>
@@ -249,7 +251,7 @@ function SearchInvestigations() {
                         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <Search className="h-4 w-4" />
-                        Search investigations
+                        {text("Search investigations")}
                     </button>
 
                     <button
@@ -258,7 +260,7 @@ function SearchInvestigations() {
                         disabled={isLoading}
                         className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        Clear filters
+                        {text("Clear filters")}
                     </button>
                 </div>
             </form>
@@ -274,22 +276,22 @@ function SearchInvestigations() {
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-6 py-4">
                         <div>
                             <h2 className="text-lg font-semibold text-white">
-                                Organisation investigations
+                                {text("Organisation investigations")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
-                                Investigations available within your organisation's access permissions.
+                                {text("Investigations available within your organisation's access permissions.")}
                             </p>
                         </div>
 
                         <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-                            {totalRecords} records
+                            {totalRecords} {text("records")}
                         </span>
                     </div>
 
                     {isLoading && (
                         <div className="px-6 py-3 text-sm text-slate-400">
-                            Updating results...
+                            {text("Updating results...")}
                         </div>
                     )}
 
@@ -311,23 +313,23 @@ function SearchInvestigations() {
                                 <thead className="bg-slate-950/50">
                                     <tr>
                                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Customer
+                                            {text("Customer")}
                                         </th>
 
                                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Phone number
+                                            {text("Phone number")}
                                         </th>
 
                                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Status
+                                            {text("Status")}
                                         </th>
 
                                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Created
+                                            {text("Created")}
                                         </th>
 
                                         <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                            Case ID
+                                            {text("Case ID")}
                                         </th>
                                     </tr>
                                 </thead>
@@ -396,7 +398,7 @@ function SearchInvestigations() {
                     {totalPages > 1 && (
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 px-6 py-4">
                             <p className="text-sm text-slate-400">
-                                Page {page} of {totalPages}
+                                {text("Page {{page}} of {{totalPages}}", { page, totalPages })}
                             </p>
 
                             <div className="flex gap-2">
@@ -410,7 +412,7 @@ function SearchInvestigations() {
                                     disabled={page <= 1 || isLoading}
                                     className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                                 >
-                                    Previous
+                                    {text("Previous")}
                                 </button>
 
                                 <button
@@ -428,7 +430,7 @@ function SearchInvestigations() {
                                     }
                                     className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                                 >
-                                    Next
+                                    {text("Next")}
                                 </button>
                             </div>
                         </div>

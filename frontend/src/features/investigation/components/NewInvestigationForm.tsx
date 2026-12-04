@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAuth } from "../../../shared/auth/AuthContext";
+import { useUiText } from "../../../shared/i18n/useUiText";
 import { investigate } from "../api/investigation.api";
 import {
     investigationSchema,
@@ -355,6 +356,7 @@ function NewInvestigationForm() {
         useState<DemoScenarioKey>("payments");
 
     const { currentUser } = useAuth();
+    const text = useUiText();
 
     const {
         register,
@@ -423,15 +425,11 @@ function NewInvestigationForm() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <p className="text-sm font-semibold text-amber-200">
-                            Controlled prospect demonstration
+                            {text("Controlled prospect demonstration")}
                         </p>
 
                         <p className="mt-1 text-sm leading-6 text-amber-100/70">
-                            Choose a synthetic scenario that is closest to the
-                            prospect&apos;s operating environment. This controlled
-                            demo uses the existing Atlas investigation structure
-                            with neutral demonstration checks; customer-specific
-                            rules and integrations are configured after discovery.
+                            {text("Choose a synthetic scenario that is closest to the prospect's operating environment. This controlled demo uses the existing Atlas investigation structure with neutral demonstration checks; customer-specific rules and integrations are configured after discovery.")}
                         </p>
                     </div>
 
@@ -444,12 +442,12 @@ function NewInvestigationForm() {
                                 )
                             }
                             className="rounded-lg border border-amber-300/30 bg-slate-950 px-3 py-2 text-sm font-medium text-amber-100 outline-none"
-                            aria-label="Prospect demonstration scenario"
+                            aria-label={text("Prospect demonstration scenario")}
                         >
                             {Object.entries(DEMO_SCENARIOS).map(
                                 ([key, scenario]) => (
                                     <option key={key} value={key}>
-                                        {scenario.label}
+                                        {text(scenario.label)}
                                     </option>
                                 ),
                             )}
@@ -464,7 +462,7 @@ function NewInvestigationForm() {
                             onClick={loadDemoScenario}
                             className="rounded-lg border border-amber-300/30 bg-slate-950 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-slate-900"
                         >
-                            Load selected scenario
+                            {text("Load selected scenario")}
                         </button>
                     </div>
                 </div>
@@ -473,12 +471,11 @@ function NewInvestigationForm() {
             <section>
                 <div>
                     <h2 className="text-lg font-semibold text-white">
-                        Customer information
+                        {text("Customer information")}
                     </h2>
 
                     <p className="mt-1 text-sm text-slate-400">
-                        Enter the customer details associated with this support
-                        case.
+                        {text("Enter the customer details associated with this support case.")}
                     </p>
                 </div>
 
@@ -488,21 +485,21 @@ function NewInvestigationForm() {
                             htmlFor="customer_name"
                             className="mb-2 block text-sm font-medium text-slate-200"
                         >
-                            Customer name
+                            {text("Customer name")}
                         </label>
 
                         <input
                             id="customer_name"
                             type="text"
                             autoComplete="name"
-                            placeholder="Enter the customer's full name"
+                            placeholder={text("Enter the customer's full name")}
                             {...register("customer_name")}
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-slate-500"
                         />
 
                         {errors.customer_name && (
                             <p className="mt-2 text-sm text-red-400">
-                                {errors.customer_name.message}
+                                {text(errors.customer_name.message ?? "")}
                             </p>
                         )}
                     </div>
@@ -512,21 +509,21 @@ function NewInvestigationForm() {
                             htmlFor="phone_number"
                             className="mb-2 block text-sm font-medium text-slate-200"
                         >
-                            Phone number
+                            {text("Phone number")}
                         </label>
 
                         <input
                             id="phone_number"
                             type="tel"
                             autoComplete="tel"
-                            placeholder="Enter the customer's phone number"
+                            placeholder={text("Enter the customer's phone number")}
                             {...register("phone_number")}
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-slate-500"
                         />
 
                         {errors.phone_number && (
                             <p className="mt-2 text-sm text-red-400">
-                                {errors.phone_number.message}
+                                {text(errors.phone_number.message ?? "")}
                             </p>
                         )}
                     </div>
@@ -536,21 +533,21 @@ function NewInvestigationForm() {
                             htmlFor="country"
                             className="mb-2 block text-sm font-medium text-slate-200"
                         >
-                            Country
+                            {text("Country")}
                         </label>
 
                         <input
                             id="country"
                             type="text"
                             autoComplete="country-name"
-                            placeholder="Enter the customer's country"
+                            placeholder={text("Enter the customer's country")}
                             {...register("country")}
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-slate-500"
                         />
 
                         {errors.country && (
                             <p className="mt-2 text-sm text-red-400">
-                                {errors.country.message}
+                                {text(errors.country.message ?? "")}
                             </p>
                         )}
                     </div>
@@ -560,12 +557,11 @@ function NewInvestigationForm() {
             <section className="border-t border-slate-800 pt-8">
                 <div>
                     <h2 className="text-lg font-semibold text-white">
-                        Investigation checklist
+                        {text("Investigation checklist")}
                     </h2>
 
                     <p className="mt-1 text-sm text-slate-400">
-                        Record the synthetic investigation checks used by this
-                        demonstration scenario.
+                        {text("Record the synthetic investigation checks used by this demonstration scenario.")}
                     </p>
                 </div>
 
@@ -583,11 +579,11 @@ function NewInvestigationForm() {
 
                             <span>
                                 <span className="block text-sm font-medium text-slate-200">
-                                    {item.label}
+                                    {text(item.label)}
                                 </span>
 
                                 <span className="mt-1 block text-sm text-slate-500">
-                                    {item.description}
+                                    {text(item.description)}
                                 </span>
                             </span>
                         </label>
@@ -604,8 +600,8 @@ function NewInvestigationForm() {
                 className="w-full rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
             >
                 {isSubmitting
-                    ? "Investigating..."
-                    : "Start investigation"}
+                    ? text("Investigating...")
+                    : text("Start investigation")}
             </button>
         </form>
     );

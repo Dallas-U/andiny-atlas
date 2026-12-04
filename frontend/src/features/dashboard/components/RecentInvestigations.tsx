@@ -13,6 +13,7 @@ import {
     formatExactDate,
     formatRelativeDate,
 } from "../../../shared/utils/date";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 const statusStyles: Record<InvestigationStatus, string> = {
     Resolved: "bg-[#E8F6ED] text-[#2C7A53]",
@@ -24,6 +25,7 @@ const statusStyles: Record<InvestigationStatus, string> = {
 function RecentInvestigations() {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const text = useUiText();
     const { currentUser } = useAuth();
     const organizationId = currentUser?.organization_id;
     const [investigations, setInvestigations] = useState<CaseResponse[]>([]);
@@ -141,11 +143,11 @@ function RecentInvestigations() {
                                         </span>
                                         <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold ${statusStyles[investigation.result.status]}`}>
                                             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
-                                            {investigation.result.status}
+                                            {text(investigation.result.status)}
                                         </span>
                                     </div>
                                     <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#64758A]">
-                                        {investigation.result.next_action || investigation.result.reason}
+                                        {text(investigation.result.next_action || investigation.result.reason)}
                                     </p>
                                     <p className="mt-1 text-[11px] text-[#8391A2]">
                                         {t("dashboard.recentInvestigations.case")} {investigation.case_id}

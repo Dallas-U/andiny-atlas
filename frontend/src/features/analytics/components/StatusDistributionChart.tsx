@@ -1,6 +1,7 @@
 import Card from "../../../shared/components/Card";
 import EmptyState from "../../../shared/components/EmptyState";
 import StatusBadge from "../../../shared/components/StatusBadge";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type {
     StatusDistributionItem,
@@ -13,6 +14,7 @@ interface StatusDistributionChartProps {
 function StatusDistributionChart({
     items,
 }: StatusDistributionChartProps) {
+    const text = useUiText();
     if (items.length === 0) {
         return (
             <EmptyState
@@ -26,11 +28,11 @@ function StatusDistributionChart({
         <Card>
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Status Distribution
+                    {text("Status Distribution")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Breakdown of investigation outcomes in the selected period.
+                    {text("Breakdown of investigation outcomes in the selected period.")}
                 </p>
             </div>
 

@@ -1,5 +1,7 @@
 import StatusBadge from "../../../shared/components/StatusBadge";
 import Card from "../../../shared/components/Card";
+import { useUiText } from "../../../shared/i18n/useUiText";
+import i18n from "../../../i18n";
 
 import type { CaseResponse } from "../../investigation/types/investigation.types";
 
@@ -10,17 +12,17 @@ interface ReportResultsTableProps {
 function ReportResultsTable({
     investigations,
 }: ReportResultsTableProps) {
+    const text = useUiText();
     if (investigations.length === 0) {
         return (
             <Card>
                 <div className="py-12 text-center">
                     <h3 className="text-lg font-semibold text-white">
-                        No investigations found
+                        {text("No investigations found")}
                     </h3>
 
                     <p className="mt-2 text-slate-400">
-                        Try changing the report filters and generate the report
-                        again.
+                        {text("Try changing the report filters and generate the report again.")}
                     </p>
                 </div>
             </Card>
@@ -34,23 +36,23 @@ function ReportResultsTable({
                     <thead className="bg-slate-950/60">
                         <tr>
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Customer
+                                {text("Customer")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Phone
+                                {text("Phone")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Status
+                                {text("Status")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Created
+                                {text("Created")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Investigator
+                                {text("Investigator")}
                             </th>
                         </tr>
                     </thead>
@@ -80,7 +82,7 @@ function ReportResultsTable({
                                 <td className="px-6 py-4 text-slate-300">
                                     {new Date(
                                         investigation.timestamp,
-                                    ).toLocaleString()}
+                                    ).toLocaleString(i18n.resolvedLanguage === "fr" ? "fr-FR" : i18n.resolvedLanguage === "es" ? "es-ES" : "en-GB")}
                                 </td>
 
                                 <td className="px-6 py-4 text-slate-400">

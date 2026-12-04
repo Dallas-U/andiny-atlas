@@ -13,9 +13,11 @@ import type {
     CaseResponse,
     PaginationMetadata,
 } from "../types/investigation.types";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 function MyInvestigations() {
     const navigate = useNavigate();
+    const text = useUiText();
 
     const [cases, setCases] = useState<CaseResponse[]>([]);
     const [metadata, setMetadata] =
@@ -33,7 +35,7 @@ function MyInvestigations() {
                 setMetadata(response.metadata);
             } catch (error) {
                 console.error("Failed to load investigations:", error);
-                setErrorMessage("Unable to load your investigations.");
+                setErrorMessage(text("Unable to load your investigations."));
             } finally {
                 setIsLoading(false);
             }
@@ -55,7 +57,7 @@ function MyInvestigations() {
         return (
             <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
                 <p className="text-slate-400">
-                    Loading your investigations...
+                    {text("Loading your investigations...")}
                 </p>
             </section>
         );
@@ -84,16 +86,16 @@ function MyInvestigations() {
             <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
                 <div>
                     <h2 className="text-lg font-semibold text-white">
-                        My investigations
+                        {text("My investigations")}
                     </h2>
 
                     <p className="mt-1 text-sm text-slate-400">
-                        Cases created by your account.
+                        {text("Cases created by your account.")}
                     </p>
                 </div>
 
                 <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-                    {metadata?.total_records ?? cases.length} records
+                    {metadata?.total_records ?? cases.length} {text("records")}
                 </span>
             </div>
 
@@ -102,23 +104,23 @@ function MyInvestigations() {
                     <thead className="bg-slate-950/50">
                         <tr>
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Customer
+                                {text("Customer")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Phone number
+                                {text("Phone number")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Status
+                                {text("Status")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Created
+                                {text("Created")}
                             </th>
 
                             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                                Case ID
+                                {text("Case ID")}
                             </th>
                         </tr>
                     </thead>

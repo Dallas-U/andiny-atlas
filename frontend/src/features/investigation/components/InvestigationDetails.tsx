@@ -5,6 +5,7 @@ import {
     formatExactDate,
     formatRelativeDate,
 } from "../../../shared/utils/date";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 interface InvestigationDetailsProps {
     investigation: CaseResponse;
@@ -13,12 +14,14 @@ interface InvestigationDetailsProps {
 function InvestigationDetails({
     investigation,
 }: InvestigationDetailsProps) {
+    const text = useUiText();
+
     return (
         <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div className="flex flex-col gap-3 border-b border-slate-800 pb-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-                        Investigation
+                        {text("Investigation")}
                     </p>
 
                     <h2 className="mt-2 text-2xl font-semibold text-white">
@@ -38,7 +41,7 @@ function InvestigationDetails({
             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
                     <dt className="text-sm text-slate-500">
-                        Phone number
+                        {text("Phone number")}
                     </dt>
 
                     <dd className="mt-1 text-slate-200">
@@ -48,7 +51,7 @@ function InvestigationDetails({
 
                 <div>
                     <dt className="text-sm text-slate-500">
-                        Created
+                        {text("Created")}
                     </dt>
 
                     <dd className="mt-1 text-slate-200">
@@ -63,7 +66,7 @@ function InvestigationDetails({
 
                 <div>
                     <dt className="text-sm text-slate-500">
-                        Created by
+                        {text("Created by")}
                     </dt>
 
                     <dd className="mt-1 break-all text-slate-200">
@@ -75,21 +78,21 @@ function InvestigationDetails({
             <div className="mt-8 space-y-5 border-t border-slate-800 pt-6">
                 <div>
                     <h3 className="text-sm font-medium text-slate-500">
-                        Reason
+                        {text("Reason")}
                     </h3>
 
                     <p className="mt-2 leading-7 text-slate-200">
-                        {investigation.result.reason}
+                        {text(investigation.result.reason)}
                     </p>
                 </div>
 
                 <div>
                     <h3 className="text-sm font-medium text-slate-500">
-                        Next action
+                        {text("Next action")}
                     </h3>
 
                     <p className="mt-2 leading-7 text-slate-200">
-                        {investigation.result.next_action}
+                        {text(investigation.result.next_action)}
                     </p>
                 </div>
             </div>

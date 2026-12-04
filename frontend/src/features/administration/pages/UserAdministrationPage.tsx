@@ -37,6 +37,7 @@ import type {
 } from "../../organizations/types/organization.types";
 
 import { useAuth } from "../../../shared/auth/AuthContext";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 
 const initialForm: CreateAdminUserRequest = {
@@ -49,6 +50,7 @@ const initialForm: CreateAdminUserRequest = {
 
 
 function UserAdministrationPage() {
+    const text = useUiText();
     const {
         currentUser,
     } = useAuth();
@@ -145,7 +147,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     loadError,
-                    "Unable to load users. Please try again.",
+                    text("Unable to load users. Please try again."),
                 ),
             );
         } finally {
@@ -176,7 +178,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     loadError,
-                    "Unable to load customer organizations.",
+                    text("Unable to load customer organizations."),
                 ),
             );
         } finally {
@@ -250,21 +252,21 @@ function UserAdministrationPage() {
 
         if (!fullName) {
             setError(
-                "Full name is required.",
+                text("Full name is required."),
             );
             return;
         }
 
         if (!email) {
             setError(
-                "Email is required.",
+                text("Email is required."),
             );
             return;
         }
 
         if (!form.password) {
             setError(
-                "Temporary password is required.",
+                text("Temporary password is required."),
             );
             return;
         }
@@ -275,7 +277,7 @@ function UserAdministrationPage() {
             !organizationId
         ) {
             setError(
-                "Select a customer organization for this user.",
+                text("Select a customer organization for this user."),
             );
             return;
         }
@@ -319,7 +321,7 @@ function UserAdministrationPage() {
             setShowCreateForm(false);
 
             setSuccess(
-                "User provisioned successfully.",
+                text("User provisioned successfully."),
             );
 
             await loadUsers(1);
@@ -332,7 +334,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     createError,
-                    "Unable to provision the user.",
+                    text("Unable to provision the user."),
                 ),
             );
         } finally {
@@ -351,7 +353,7 @@ function UserAdministrationPage() {
             await activateUser(userId);
 
             setSuccess(
-                "User activated successfully.",
+                text("User activated successfully."),
             );
 
             await loadUsers(page);
@@ -364,7 +366,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     activationError,
-                    "Unable to activate the user.",
+                    text("Unable to activate the user."),
                 ),
             );
         }
@@ -381,7 +383,7 @@ function UserAdministrationPage() {
             await deactivateUser(userId);
 
             setSuccess(
-                "User deactivated successfully.",
+                text("User deactivated successfully."),
             );
 
             await loadUsers(page);
@@ -394,7 +396,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     deactivationError,
-                    "Unable to deactivate the user.",
+                    text("Unable to deactivate the user."),
                 ),
             );
         }
@@ -415,7 +417,7 @@ function UserAdministrationPage() {
             );
 
             setSuccess(
-                "User role updated successfully.",
+                text("User role updated successfully."),
             );
 
             await loadUsers(page);
@@ -428,7 +430,7 @@ function UserAdministrationPage() {
             setError(
                 getErrorMessage(
                     roleError,
-                    "Unable to change the user's role.",
+                    text("Unable to change the user's role."),
                 ),
             );
         }
@@ -469,8 +471,8 @@ function UserAdministrationPage() {
                     title="User Administration"
                     description={
                         isSuperAdmin
-                            ? "Manage users and authorization across the Andiny Atlas platform."
-                            : "Manage users within your organization."
+                            ? text("Manage users and authorization across the Andiny Atlas platform.")
+                            : text("Manage users within your organization.")
                     }
                 />
 
@@ -480,20 +482,17 @@ function UserAdministrationPage() {
 
                         <div>
                             <h2 className="text-lg font-semibold text-white">
-                                Users
+                                {text("Users")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
                                 {isSuperAdmin
-                                    ? "Platform-wide user administration."
-                                    : "Users belonging to your organization."}
+                                    ? text("Platform-wide user administration.")
+                                    : text("Users belonging to your organization.")}
                             </p>
 
                             <p className="mt-2 text-sm text-slate-500">
-                                {totalUsers} total user
-                                {totalUsers === 1
-                                    ? ""
-                                    : "s"}
+                                {text("{{count}} total users", { count: totalUsers })}
                             </p>
                         </div>
 
@@ -504,8 +503,8 @@ function UserAdministrationPage() {
                             className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
                         >
                             {showCreateForm
-                                ? "Cancel"
-                                : "Provision User"}
+                                ? text("Cancel")
+                                : text("Provision User")}
                         </button>
 
                     </div>
@@ -531,12 +530,11 @@ function UserAdministrationPage() {
 
                         <div className="mb-6">
                             <h2 className="text-lg font-semibold text-white">
-                                Provision User
+                                {text("Provision User")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
-                                Create a new Andiny Atlas
-                                application user.
+                                {text("Create a new Andiny Atlas application user.")}
                             </p>
                         </div>
 
@@ -552,7 +550,7 @@ function UserAdministrationPage() {
 
                                 <label className="block">
                                     <span className="text-sm font-medium text-slate-300">
-                                        Full name
+                                        {text("Full name")}
                                     </span>
 
                                     <input
@@ -572,7 +570,7 @@ function UserAdministrationPage() {
 
                                 <label className="block">
                                     <span className="text-sm font-medium text-slate-300">
-                                        Email
+                                        {text("Email")}
                                     </span>
 
                                     <input
@@ -592,7 +590,7 @@ function UserAdministrationPage() {
 
                                 <label className="block">
                                     <span className="text-sm font-medium text-slate-300">
-                                        Temporary password
+                                        {text("Temporary password")}
                                     </span>
 
                                     <input
@@ -612,7 +610,7 @@ function UserAdministrationPage() {
 
                                 <label className="block">
                                     <span className="text-sm font-medium text-slate-300">
-                                        Role
+                                        {text("Role")}
                                     </span>
 
                                     <select
@@ -626,20 +624,20 @@ function UserAdministrationPage() {
                                         className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-slate-500"
                                     >
                                         <option value="agent">
-                                            Agent
+                                            {text("Agent")}
                                         </option>
 
                                         <option value="supervisor">
-                                            Supervisor
+                                            {text("Supervisor")}
                                         </option>
 
                                         <option value="admin">
-                                            Admin
+                                            {text("Admin")}
                                         </option>
 
                                         {isSuperAdmin && (
                                             <option value="super_admin">
-                                                Super Admin
+                                                {text("Super Admin")}
                                             </option>
                                         )}
                                     </select>
@@ -651,7 +649,7 @@ function UserAdministrationPage() {
                                         <label className="block md:col-span-2">
 
                                             <span className="text-sm font-medium text-slate-300">
-                                                Organization
+                                                {text("Organization")}
                                             </span>
 
                                             <select
@@ -673,8 +671,8 @@ function UserAdministrationPage() {
                                             >
                                                 <option value="">
                                                     {isLoadingOrganizations
-                                                        ? "Loading organizations..."
-                                                        : "Select customer organization"}
+                                                ? text("Loading organizations...")
+                                                : text("Select customer organization")}
                                                 </option>
 
                                                 {organizations
@@ -702,9 +700,7 @@ function UserAdministrationPage() {
                                             </select>
 
                                             <p className="mt-2 text-xs text-slate-500">
-                                                Select the customer
-                                                organization this user
-                                                belongs to.
+                                                {text("Select the customer organization this user belongs to.")}
                                             </p>
 
                                         </label>
@@ -723,8 +719,8 @@ function UserAdministrationPage() {
                                     className="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {isCreating
-                                        ? "Provisioning..."
-                                        : "Provision User"}
+                                        ? text("Provisioning...")
+                                        : text("Provision User")}
                                 </button>
                             </div>
 
@@ -742,13 +738,13 @@ function UserAdministrationPage() {
 
                             <div>
                                 <h2 className="text-lg font-semibold text-white">
-                                    User Directory
+                                    {text("User Directory")}
                                 </h2>
 
                                 <p className="mt-1 text-sm text-slate-400">
                                     {isSuperAdmin
-                                        ? "All users across the platform."
-                                        : "Users within your organization."}
+                                        ? text("All users across the platform.")
+                                        : text("Users within your organization.")}
                                 </p>
                             </div>
 
@@ -809,13 +805,12 @@ function UserAdministrationPage() {
                                         }
                                         className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                                     >
-                                        Previous
+                                        {text("Previous")}
                                     </button>
 
 
                                     <span className="text-sm text-slate-400">
-                                        Page {page} of{" "}
-                                        {totalPages}
+                                        {text("Page {{page}} of {{totalPages}}", { page, totalPages })}
                                     </span>
 
 
@@ -827,7 +822,7 @@ function UserAdministrationPage() {
                                         onClick={goToNextPage}
                                         className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
                                     >
-                                        Next
+                                        {text("Next")}
                                     </button>
 
                                 </div>

@@ -1,4 +1,5 @@
 import Card from "../../../shared/components/Card";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type {
     InvestigationStatus,
@@ -66,17 +67,16 @@ function ExportOptions({
     onIntervalChange,
     onGeneratePreview,
 }: ExportOptionsProps) {
+    const text = useUiText();
     return (
         <Card>
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Export Options
+                    {text("Export Options")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Select the information you want to export,
-                    configure the period, and choose an export
-                    format.
+                    {text("Select the information you want to export, configure the period, and choose an export format.")}
                 </p>
             </div>
 
@@ -86,7 +86,7 @@ function ExportOptions({
                         htmlFor="export_source"
                         className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                        Export source
+                        {text("Export source")}
                     </label>
 
                     <select
@@ -100,11 +100,11 @@ function ExportOptions({
                         className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-slate-500"
                     >
                         <option value="reports">
-                            Investigation Reports
+                            {text("Investigation Reports")}
                         </option>
 
                         <option value="analytics">
-                            Investigation Analytics
+                            {text("Investigation Analytics")}
                         </option>
                     </select>
                 </div>
@@ -114,7 +114,7 @@ function ExportOptions({
                         htmlFor="export_format"
                         className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                        Export format
+                        {text("Export format")}
                     </label>
 
                     <select
@@ -148,7 +148,7 @@ function ExportOptions({
                         htmlFor="export_start_date"
                         className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                        Start Date
+                        {text("Start Date")}
                     </label>
 
                     <input
@@ -170,7 +170,7 @@ function ExportOptions({
                         htmlFor="export_end_date"
                         className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                        End Date
+                        {text("End Date")}
                     </label>
 
                     <input
@@ -193,7 +193,7 @@ function ExportOptions({
                             htmlFor="export_status"
                             className="mb-2 block text-sm font-medium text-slate-300"
                         >
-                            Status
+                            {text("Status")}
                         </label>
 
                         <select
@@ -209,23 +209,23 @@ function ExportOptions({
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-slate-500"
                         >
                             <option value="">
-                                All statuses
+                                {text("All statuses")}
                             </option>
 
                             <option value="Resolved">
-                                Resolved
+                                {text("Resolved")}
                             </option>
 
                             <option value="Waiting">
-                                Waiting
+                                {text("Waiting")}
                             </option>
 
                             <option value="Technical Investigation">
-                                Technical Investigation
+                                {text("Technical Investigation")}
                             </option>
 
                             <option value="Escalated">
-                                Escalated
+                                {text("Escalated")}
                             </option>
                         </select>
                     </div>
@@ -237,7 +237,7 @@ function ExportOptions({
                             htmlFor="export_interval"
                             className="mb-2 block text-sm font-medium text-slate-300"
                         >
-                            Interval
+                            {text("Interval")}
                         </label>
 
                         <select
@@ -251,15 +251,15 @@ function ExportOptions({
                             className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none focus:border-slate-500"
                         >
                             <option value="day">
-                                Daily
+                                {text("Daily")}
                             </option>
 
                             <option value="week">
-                                Weekly
+                                {text("Weekly")}
                             </option>
 
                             <option value="month">
-                                Monthly
+                                {text("Monthly")}
                             </option>
                         </select>
                     </div>
@@ -278,8 +278,8 @@ function ExportOptions({
                     className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {isLoading
-                        ? "Generating preview..."
-                        : "Generate Preview"}
+                        ? text("Generating preview...")
+                        : text("Generate Preview")}
                 </button>
             </div>
         </Card>

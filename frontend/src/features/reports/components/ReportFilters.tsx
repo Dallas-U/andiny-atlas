@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import type { InvestigationStatus } from "../../investigation/types/investigation.types";
 import type { ReportFilterFormData } from "../schema/report.schema";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 interface ReportFiltersProps {
     onGenerate: (filters: ReportFilterFormData) => void;
@@ -31,6 +32,7 @@ function ReportFilters({
     onGenerate,
     isLoading = false,
 }: ReportFiltersProps) {
+    const text = useUiText();
     const [filters, setFilters] =
         useState<ReportFilterFormData>({
             start_date: sevenDaysAgo(),
@@ -63,12 +65,11 @@ function ReportFilters({
         <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
             <div>
                 <h2 className="text-lg font-semibold text-white">
-                    Report Filters
+                    {text("Report Filters")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Select a reporting period and optional
-                    investigation status.
+                    {text("Select a reporting period and optional investigation status.")}
                 </p>
             </div>
 
@@ -78,7 +79,7 @@ function ReportFilters({
             >
                 <div>
                     <label className="mb-2 block text-sm text-slate-400">
-                        Start Date
+                        {text("Start Date")}
                     </label>
 
                     <input
@@ -96,7 +97,7 @@ function ReportFilters({
 
                 <div>
                     <label className="mb-2 block text-sm text-slate-400">
-                        End Date
+                        {text("End Date")}
                     </label>
 
                     <input
@@ -114,7 +115,7 @@ function ReportFilters({
 
                 <div>
                     <label className="mb-2 block text-sm text-slate-400">
-                        Status
+                        {text("Status")}
                     </label>
 
                     <select
@@ -128,7 +129,7 @@ function ReportFilters({
                         className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white"
                     >
                         <option value="">
-                            All statuses
+                            {text("All statuses")}
                         </option>
 
                         {statusOptions.map((status) => (
@@ -136,7 +137,7 @@ function ReportFilters({
                                 key={status}
                                 value={status}
                             >
-                                {status}
+                                {text(status)}
                             </option>
                         ))}
                     </select>
@@ -149,8 +150,8 @@ function ReportFilters({
                         className="w-full rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition hover:bg-indigo-500 disabled:opacity-50"
                     >
                         {isLoading
-                            ? "Generating..."
-                            : "Generate Report"}
+                            ? text("Generating...")
+                            : text("Generate Report")}
                     </button>
                 </div>
             </form>

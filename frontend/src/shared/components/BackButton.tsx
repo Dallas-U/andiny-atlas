@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
+import { useUiText } from "../i18n/useUiText";
 
 interface BackButtonProps {
     to?: string;
@@ -11,6 +12,7 @@ function BackButton({
     label = "Back to dashboard",
 }: BackButtonProps) {
     const navigate = useNavigate();
+    const text = useUiText();
 
     function handleBack(): void {
         void navigate({
@@ -26,7 +28,7 @@ function BackButton({
         >
             <ArrowLeft className="h-4 w-4" />
 
-            {label}
+            {text(label)}
         </button>
     );
 }

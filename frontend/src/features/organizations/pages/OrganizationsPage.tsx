@@ -5,12 +5,14 @@ import Card from "../../../shared/components/Card";
 import EmptyState from "../../../shared/components/EmptyState";
 import LoadingSkeleton from "../../../shared/components/LoadingSkeleton";
 import PageHeader from "../../../shared/components/PageHeader";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import { getOrganizationOverview } from "../api/organization.api";
 
 import type { OrganizationOverview } from "../types/organization.types";
 
 function OrganizationsPage() {
+    const text = useUiText();
     const [organizations, setOrganizations] = useState<
         OrganizationOverview[]
     >([]);
@@ -99,7 +101,7 @@ function OrganizationsPage() {
                         <div className="mt-8 grid gap-6 md:grid-cols-4">
                             <Card>
                                 <div className="text-sm text-slate-400">
-                                    Organizations
+                                    {text("Organizations")}
                                 </div>
                                 <div className="mt-2 text-3xl font-semibold text-white">
                                     {
@@ -110,7 +112,7 @@ function OrganizationsPage() {
 
                             <Card>
                                 <div className="text-sm text-slate-400">
-                                    Total Cases
+                                    {text("Total Cases")}
                                 </div>
                                 <div className="mt-2 text-3xl font-semibold text-white">
                                     {summary.totalCases}
@@ -119,7 +121,7 @@ function OrganizationsPage() {
 
                             <Card>
                                 <div className="text-sm text-slate-400">
-                                    Resolved
+                                    {text("Resolved")}
                                 </div>
                                 <div className="mt-2 text-3xl font-semibold text-emerald-400">
                                     {
@@ -130,7 +132,7 @@ function OrganizationsPage() {
 
                             <Card>
                                 <div className="text-sm text-slate-400">
-                                    Avg. Resolution
+                                    {text("Avg. Resolution")}
                                 </div>
                                 <div className="mt-2 text-3xl font-semibold text-white">
                                     {
@@ -144,7 +146,7 @@ function OrganizationsPage() {
                         <Card className="mt-8">
                             <div className="border-b border-slate-800 px-6 py-4">
                                 <h2 className="text-lg font-semibold text-white">
-                                    Organization performance
+                                    {text("Organization performance")}
                                 </h2>
                             </div>
 
@@ -161,19 +163,19 @@ function OrganizationsPage() {
                                         <thead className="bg-slate-900">
                                             <tr>
                                                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                    Organization
+                                                    {text("Organization")}
                                                 </th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                    Cases
+                                                    {text("Cases")}
                                                 </th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                    Resolved
+                                                    {text("Resolved")}
                                                 </th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                    Escalated
+                                                    {text("Escalated")}
                                                 </th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-slate-400">
-                                                    Resolution
+                                                    {text("Resolution")}
                                                 </th>
                                             </tr>
                                         </thead>

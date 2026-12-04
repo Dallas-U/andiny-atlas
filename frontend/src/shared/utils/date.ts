@@ -1,3 +1,10 @@
+import i18n from "../../i18n";
+
+function getLocale(): string {
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    return language === "fr" ? "fr-FR" : language === "es" ? "es-ES" : "en-GB";
+}
+
 export function formatRelativeDate(value: string): string {
     const date = new Date(value);
     const now = new Date();
@@ -5,7 +12,7 @@ export function formatRelativeDate(value: string): string {
         (date.getTime() - now.getTime()) / 1000,
     );
 
-    const formatter = new Intl.RelativeTimeFormat("en", {
+    const formatter = new Intl.RelativeTimeFormat(getLocale(), {
         numeric: "auto",
     });
 
@@ -35,5 +42,5 @@ export function formatRelativeDate(value: string): string {
 }
 
 export function formatExactDate(value: string): string {
-    return new Date(value).toLocaleString();
+    return new Date(value).toLocaleString(getLocale());
 }

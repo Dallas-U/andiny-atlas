@@ -9,6 +9,7 @@ import BackButton from "../../../shared/components/BackButton";
 import Card from "../../../shared/components/Card";
 import LoadingSkeleton from "../../../shared/components/LoadingSkeleton";
 import PageHeader from "../../../shared/components/PageHeader";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import {
     createBranch,
@@ -38,6 +39,7 @@ import { useAuth } from "../../../shared/auth/AuthContext";
 
 
 function CustomerAdministrationPage() {
+    const text = useUiText();
     const { currentUser } = useAuth();
 
     const organizationId =
@@ -142,7 +144,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to load organization branches.",
+                text("Unable to load organization branches."),
             );
         } finally {
             setIsLoadingBranches(false);
@@ -171,7 +173,7 @@ function CustomerAdministrationPage() {
             setDepartments([]);
 
             setErrorMessage(
-                "Unable to load branch departments.",
+                text("Unable to load branch departments."),
             );
         } finally {
             setIsLoadingDepartments(false);
@@ -200,7 +202,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to load customer users.",
+                text("Unable to load customer users."),
             );
         } finally {
             setIsLoadingUsers(false);
@@ -248,7 +250,7 @@ function CustomerAdministrationPage() {
 
         if (!organizationId) {
             setErrorMessage(
-                "No organization is associated with the current user.",
+                text("No organization is associated with the current user."),
             );
 
             return;
@@ -273,7 +275,7 @@ function CustomerAdministrationPage() {
             setBranchState("");
 
             setSuccessMessage(
-                "Branch created successfully.",
+                text("Branch created successfully."),
             );
 
             await loadBranches();
@@ -284,7 +286,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to create branch.",
+                text("Unable to create branch."),
             );
         } finally {
             setIsCreatingBranch(false);
@@ -302,7 +304,7 @@ function CustomerAdministrationPage() {
             !selectedBranchId
         ) {
             setErrorMessage(
-                "Select a branch before creating a department.",
+                text("Select a branch before creating a department."),
             );
 
             return;
@@ -325,7 +327,7 @@ function CustomerAdministrationPage() {
             setDepartmentCode("");
 
             setSuccessMessage(
-                "Department created successfully.",
+                text("Department created successfully."),
             );
 
             await loadDepartments(
@@ -338,7 +340,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to create department.",
+                text("Unable to create department."),
             );
         } finally {
             setIsCreatingDepartment(false);
@@ -380,7 +382,7 @@ function CustomerAdministrationPage() {
             setUserRole("agent");
 
             setSuccessMessage(
-                "Customer user created successfully.",
+                text("Customer user created successfully."),
             );
 
             await loadCustomerUsers();
@@ -391,7 +393,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to create customer user.",
+                text("Unable to create customer user."),
             );
         } finally {
             setIsCreatingUser(false);
@@ -412,12 +414,10 @@ function CustomerAdministrationPage() {
                 await activateCustomerUser(user.id);
             }
 
-            setSuccessMessage(
-                `User ${user.full_name} was successfully ${user.is_active
-                    ? "deactivated"
-                    : "activated"
-                }.`,
-            );
+            setSuccessMessage(text("User {{name}} was successfully {{state}}.", {
+                name: user.full_name,
+                state: text(user.is_active ? "deactivated" : "activated"),
+            }));
 
             await loadCustomerUsers();
         } catch (error) {
@@ -427,7 +427,7 @@ function CustomerAdministrationPage() {
             );
 
             setErrorMessage(
-                "Unable to update customer user status.",
+                text("Unable to update customer user status."),
             );
         } finally {
             setUpdatingUserId(null);
@@ -444,14 +444,13 @@ function CustomerAdministrationPage() {
                     </div>
 
                     <PageHeader
-                        title="Customer Administration"
-                        description="Manage the operational structure and users of a customer organization."
+                        title={text("Customer Administration")}
+                        description={text("Manage the operational structure and users of a customer organization.")}
                     />
 
                     <Card className="mt-8 border-red-900">
                         <p className="text-red-400">
-                            Organization information is not available for
-                            the current user.
+                            {text("Organization information is not available for the current user.")}
                         </p>
                     </Card>
                 </div>
@@ -470,8 +469,8 @@ function CustomerAdministrationPage() {
 
 
                 <PageHeader
-                    title="Customer Administration"
-                    description="Manage your organization's branches, departments, and authorized users."
+                    title={text("Customer Administration")}
+                    description={text("Manage your organization's branches, departments, and authorized users.")}
                 />
 
 
@@ -493,12 +492,11 @@ function CustomerAdministrationPage() {
                     <Card>
                         <div className="mb-6">
                             <h2 className="text-xl font-semibold text-white">
-                                Branch Administration
+                                {text("Branch Administration")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
-                                Create and manage branches within your
-                                organization.
+                                {text("Create and manage branches within your organization.")}
                             </p>
                         </div>
 
@@ -507,14 +505,14 @@ function CustomerAdministrationPage() {
 
                             <div>
                                 <h3 className="mb-4 text-lg font-semibold text-white">
-                                    Organization Branches
+                                {text("Organization Branches")}
                                 </h3>
 
                                 {isLoadingBranches ? (
                                     <LoadingSkeleton />
                                 ) : branches.length === 0 ? (
                                     <div className="rounded-xl border border-dashed border-slate-800 p-6 text-sm text-slate-500">
-                                        No branches have been created yet.
+                                        {text("No branches have been created yet.")}
                                     </div>
                                 ) : (
                                     <div className="space-y-3">
@@ -577,7 +575,7 @@ function CustomerAdministrationPage() {
 
                             <div>
                                 <h3 className="mb-4 text-lg font-semibold text-white">
-                                    Create Branch
+                                    {text("Create Branch")}
                                 </h3>
 
                                 <form
@@ -591,7 +589,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setBranchName
                                         }
-                                        placeholder="Branch name"
+                                        placeholder={text("Branch name")}
                                     />
 
                                     <TextInput
@@ -599,7 +597,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setBranchCode
                                         }
-                                        placeholder="Branch code"
+                                        placeholder={text("Branch code")}
                                     />
 
                                     <TextInput
@@ -607,7 +605,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setBranchCity
                                         }
-                                        placeholder="City"
+                                        placeholder={text("City")}
                                     />
 
                                     <TextInput
@@ -615,7 +613,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setBranchState
                                         }
-                                        placeholder="State"
+                                        placeholder={text("State")}
                                     />
 
                                     <PrimaryButton
@@ -625,8 +623,8 @@ function CustomerAdministrationPage() {
                                         }
                                     >
                                         {isCreatingBranch
-                                            ? "Creating branch..."
-                                            : "Create branch"}
+                                            ? text("Creating branch...")
+                                            : text("Create branch")}
                                     </PrimaryButton>
                                 </form>
                             </div>
@@ -640,33 +638,32 @@ function CustomerAdministrationPage() {
                     <Card>
                         <div className="mb-6">
                             <h2 className="text-xl font-semibold text-white">
-                                Department Administration
+                                {text("Department Administration")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
-                                Manage departments within the selected branch.
+                                {text("Manage departments within the selected branch.")}
                             </p>
                         </div>
 
 
                         {!selectedBranchId ? (
                             <div className="rounded-xl border border-dashed border-slate-800 p-6 text-sm text-slate-500">
-                                Select a branch to manage its departments.
+                                {text("Select a branch to manage its departments.")}
                             </div>
                         ) : (
                             <div className="grid gap-8 lg:grid-cols-2">
 
                                 <div>
                                     <h3 className="mb-4 text-lg font-semibold text-white">
-                                        Branch Departments
+                                    {text("Branch Departments")}
                                     </h3>
 
                                     {isLoadingDepartments ? (
                                         <LoadingSkeleton />
                                     ) : departments.length === 0 ? (
                                         <div className="rounded-xl border border-dashed border-slate-800 p-6 text-sm text-slate-500">
-                                            No departments have been created
-                                            for this branch.
+                                            {text("No departments have been created for this branch.")}
                                         </div>
                                     ) : (
                                         <div className="space-y-3">
@@ -709,7 +706,7 @@ function CustomerAdministrationPage() {
 
                                 <div>
                                     <h3 className="mb-4 text-lg font-semibold text-white">
-                                        Create Department
+                                        {text("Create Department")}
                                     </h3>
 
                                     <form
@@ -725,7 +722,7 @@ function CustomerAdministrationPage() {
                                             onChange={
                                                 setDepartmentName
                                             }
-                                            placeholder="Department name"
+                                            placeholder={text("Department name")}
                                         />
 
                                         <TextInput
@@ -735,7 +732,7 @@ function CustomerAdministrationPage() {
                                             onChange={
                                                 setDepartmentCode
                                             }
-                                            placeholder="Department code"
+                                            placeholder={text("Department code")}
                                         />
 
                                         <PrimaryButton
@@ -745,8 +742,8 @@ function CustomerAdministrationPage() {
                                             }
                                         >
                                             {isCreatingDepartment
-                                                ? "Creating department..."
-                                                : "Create department"}
+                                            ? text("Creating department...")
+                                            : text("Create department")}
                                         </PrimaryButton>
                                     </form>
                                 </div>
@@ -761,12 +758,11 @@ function CustomerAdministrationPage() {
                     <Card>
                         <div className="mb-6">
                             <h2 className="text-xl font-semibold text-white">
-                                Tenant User Administration
+                                {text("Tenant User Administration")}
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-400">
-                                Create and manage authorized users within
-                                your organization.
+                                {text("Create and manage authorized users within your organization.")}
                             </p>
                         </div>
 
@@ -775,7 +771,7 @@ function CustomerAdministrationPage() {
 
                             <div>
                                 <h3 className="mb-4 text-lg font-semibold text-white">
-                                    Customer Users
+                                    {text("Customer Users")}
                                 </h3>
 
                                 {isLoadingUsers ? (
@@ -838,10 +834,10 @@ function CustomerAdministrationPage() {
                                                         >
                                                             {updatingUserId ===
                                                                 user.id
-                                                                ? "Updating..."
+                                                                ? text("Updating...")
                                                                 : user.is_active
-                                                                    ? "Deactivate"
-                                                                    : "Activate"}
+                                                                    ? text("Deactivate")
+                                                                    : text("Activate")}
                                                         </button>
                                                     </div>
                                                 </div>
@@ -868,7 +864,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setUserFullName
                                         }
-                                        placeholder="Full name"
+                                        placeholder={text("Full name")}
                                     />
 
                                     <TextInput
@@ -876,7 +872,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setUserEmail
                                         }
-                                        placeholder="Email address"
+                                        placeholder={text("Email address")}
                                         type="email"
                                     />
 
@@ -885,7 +881,7 @@ function CustomerAdministrationPage() {
                                         onChange={
                                             setUserPassword
                                         }
-                                        placeholder="Temporary password"
+                                        placeholder={text("Temporary password")}
                                         type="password"
                                     />
 
@@ -924,8 +920,8 @@ function CustomerAdministrationPage() {
                                         }
                                     >
                                         {isCreatingUser
-                                            ? "Creating user..."
-                                            : "Create customer user"}
+                                            ? text("Creating user...")
+                                            : text("Create customer user")}
                                     </PrimaryButton>
                                 </form>
                             </div>
@@ -998,6 +994,7 @@ function StatusBadge({
 }: {
     isActive: boolean;
 }) {
+    const text = useUiText();
     return (
         <span
             className={`rounded-full px-3 py-1 text-xs font-medium ${isActive
@@ -1005,9 +1002,7 @@ function StatusBadge({
                     : "bg-slate-800 text-slate-400"
                 }`}
         >
-            {isActive
-                ? "Active"
-                : "Inactive"}
+            {isActive ? text("Active") : text("Inactive")}
         </span>
     );
 }

@@ -52,6 +52,7 @@ import type {
     ExportHistoryItem,
     ExportSource,
 } from "../types/export.types";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 type AnalyticsInterval =
     | "day"
@@ -77,6 +78,7 @@ function thirtyDaysAgo(): string {
 }
 
 function ExportCenterPage() {
+    const text = useUiText();
     const [source, setSource] =
         useState<ExportSource>("reports");
 
@@ -184,7 +186,7 @@ function ExportCenterPage() {
             setAnalytics(null);
 
             setErrorMessage(
-                "Unable to generate the export preview.",
+                text("Unable to generate the export preview."),
             );
         } finally {
             setIsLoading(false);

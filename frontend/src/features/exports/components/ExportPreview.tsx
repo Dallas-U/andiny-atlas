@@ -4,6 +4,7 @@ import type {
 
 import Card from "../../../shared/components/Card";
 import EmptyState from "../../../shared/components/EmptyState";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type {
     InvestigationReportResponse,
@@ -41,6 +42,7 @@ function ExportPreview({
     errorMessage,
     onExport,
 }: ExportPreviewProps) {
+    const text = useUiText();
     if (errorMessage) {
         return (
             <Card className="border-red-900">
@@ -53,15 +55,15 @@ function ExportPreview({
 
     const formatLabel =
         format === "excel"
-            ? "Excel (.xlsx)"
+            ? text("Excel (.xlsx)")
             : format.toUpperCase();
 
     if (source === "reports") {
         if (!report) {
             return (
                 <EmptyState
-                    title="No export preview yet"
-                    description="Configure the report options above and generate a preview."
+                    title={text("No export preview yet")}
+                    description={text("Configure the report options above and generate a preview.")}
                 />
             );
         }
@@ -71,11 +73,11 @@ function ExportPreview({
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                         <h2 className="text-xl font-semibold text-white">
-                            Report Export Preview
+                            {text("Report Export Preview")}
                         </h2>
 
                         <p className="mt-1 text-sm text-slate-400">
-                            Review the report before downloading.
+                            {text("Review the report before downloading.")}
                         </p>
                     </div>
 
@@ -87,31 +89,31 @@ function ExportPreview({
                         }
                         className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        Export {formatLabel}
+                        {text("Export {{format}}", { format: formatLabel })}
                     </button>
                 </div>
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <PreviewMetric
-                        label="Reporting Period"
+                        label={text("Reporting Period")}
                         value={`${report.start_date} → ${report.end_date}`}
                     />
 
                     <PreviewMetric
-                        label="Status"
+                        label={text("Status")}
                         value={
                             report.applied_status ??
-                            "All statuses"
+                            text("All statuses")
                         }
                     />
 
                     <PreviewMetric
-                        label="Records"
+                        label={text("Records")}
                         value={report.items.length}
                     />
 
                     <PreviewMetric
-                        label="Format"
+                        label={text("Format")}
                         value={formatLabel}
                     />
                 </div>
@@ -121,19 +123,19 @@ function ExportPreview({
                         <thead className="bg-slate-950/60">
                             <tr>
                                 <TableHeading>
-                                    Customer
+                                    {text("Customer")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Phone
+                                    {text("Phone")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Status
+                                    {text("Status")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Created
+                                    {text("Created")}
                                 </TableHeading>
                             </tr>
                         </thead>
@@ -160,10 +162,7 @@ function ExportPreview({
                                         </TableCell>
 
                                         <TableCell>
-                                            {
-                                                item.result
-                                                    .status
-                                            }
+                                            {text(item.result.status)}
                                         </TableCell>
 
                                         <TableCell>
@@ -178,8 +177,7 @@ function ExportPreview({
 
                     {report.items.length > 5 && (
                         <p className="mt-3 text-sm text-slate-500">
-                            Showing the first 5 of{" "}
-                            {report.items.length} records.
+                            {text("Showing the first 5 of {{count}} records.", { count: report.items.length })}
                         </p>
                     )}
                 </div>
@@ -190,8 +188,8 @@ function ExportPreview({
     if (!analytics) {
         return (
             <EmptyState
-                title="No analytics preview yet"
-                description="Configure the analytics options above and generate a preview."
+                title={text("No analytics preview yet")}
+                description={text("Configure the analytics options above and generate a preview.")}
             />
         );
     }
@@ -201,12 +199,11 @@ function ExportPreview({
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h2 className="text-xl font-semibold text-white">
-                        Analytics Export Preview
+                        {text("Analytics Export Preview")}
                     </h2>
 
                     <p className="mt-1 text-sm text-slate-400">
-                        Review the analytics data before generating
-                        the export.
+                        {text("Review the analytics data before generating the export.")}
                     </p>
                 </div>
 
@@ -218,54 +215,54 @@ function ExportPreview({
                     }
                     className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    Export {formatLabel}
+                    {text("Export {{format}}", { format: formatLabel })}
                 </button>
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <PreviewMetric
-                    label="Reporting Period"
+                    label={text("Reporting Period")}
                     value={`${analytics.start_date} → ${analytics.end_date}`}
                 />
 
                 <PreviewMetric
-                    label="Interval"
-                    value={analytics.interval}
+                    label={text("Interval")}
+                    value={text(analytics.interval === "day" ? "Daily" : analytics.interval === "week" ? "Weekly" : "Monthly")}
                 />
 
                 <PreviewMetric
-                    label="Total Cases"
+                    label={text("Total Cases")}
                     value={
                         analytics.kpis.total_cases
                     }
                 />
 
                 <PreviewMetric
-                    label="Format"
+                    label={text("Format")}
                     value={formatLabel}
                 />
 
                 <PreviewMetric
-                    label="Resolved"
+                    label={text("Resolved")}
                     value={
                         analytics.kpis.resolved_cases
                     }
                 />
 
                 <PreviewMetric
-                    label="Escalated"
+                    label={text("Escalated")}
                     value={
                         analytics.kpis.escalated_cases
                     }
                 />
 
                 <PreviewMetric
-                    label="Resolution Rate"
+                    label={text("Resolution Rate")}
                     value={`${analytics.kpis.resolution_rate}%`}
                 />
 
                 <PreviewMetric
-                    label="Escalation Rate"
+                    label={text("Escalation Rate")}
                     value={`${analytics.kpis.escalation_rate}%`}
                 />
             </div>
@@ -273,12 +270,12 @@ function ExportPreview({
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 <div className="rounded-lg border border-slate-800 bg-slate-950 p-5">
                     <h3 className="font-semibold text-white">
-                        Trend
+                        {text("Trend")}
                     </h3>
 
                     {analytics.trend.length === 0 ? (
                         <p className="mt-4 text-sm text-slate-500">
-                            No trend data available.
+                            {text("No trend data available")}
                         </p>
                     ) : (
                         <div className="mt-4 space-y-3">
@@ -308,13 +305,13 @@ function ExportPreview({
 
                 <div className="rounded-lg border border-slate-800 bg-slate-950 p-5">
                     <h3 className="font-semibold text-white">
-                        Status Distribution
+                        {text("Status Distribution")}
                     </h3>
 
                     {analytics.status_distribution.length ===
                         0 ? (
                         <p className="mt-4 text-sm text-slate-500">
-                            No status distribution available.
+                            {text("No status distribution available")}
                         </p>
                     ) : (
                         <div className="mt-4 space-y-3">
@@ -352,13 +349,13 @@ function ExportPreview({
 
             <div className="mt-6 rounded-lg border border-slate-800 bg-slate-950 p-5">
                 <h3 className="font-semibold text-white">
-                    Investigator Workload
+                    {text("Investigator Workload")}
                 </h3>
 
                 {analytics.investigator_workload.length ===
                     0 ? (
                     <p className="mt-4 text-sm text-slate-500">
-                        No investigator workload data available.
+                        {text("No investigator workload data available.")}
                     </p>
                 ) : (
                     <div className="mt-4 space-y-3">
@@ -388,7 +385,7 @@ function ExportPreview({
                                         {
                                             investigator.count
                                         }{" "}
-                                        investigations
+                                        {text("investigations")}
                                     </span>
                                 </div>
                             ),

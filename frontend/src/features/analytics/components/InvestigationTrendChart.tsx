@@ -1,5 +1,6 @@
 import Card from "../../../shared/components/Card";
 import EmptyState from "../../../shared/components/EmptyState";
+import { useUiText } from "../../../shared/i18n/useUiText";
 
 import type {
     InvestigationTrendItem,
@@ -12,6 +13,7 @@ interface InvestigationTrendChartProps {
 function InvestigationTrendChart({
     items,
 }: InvestigationTrendChartProps) {
+    const text = useUiText();
     if (items.length === 0) {
         return (
             <EmptyState
@@ -30,11 +32,11 @@ function InvestigationTrendChart({
         <Card>
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Investigation Trend
+                    {text("Investigation Trend")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Investigation volume grouped by the selected interval.
+                    {text("Investigation volume grouped by the selected interval.")}
                 </p>
             </div>
 

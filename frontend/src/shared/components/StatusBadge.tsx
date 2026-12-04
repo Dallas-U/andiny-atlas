@@ -1,4 +1,5 @@
 import type { InvestigationStatus } from "../../features/investigation/types/investigation.types";
+import { useUiText } from "../i18n/useUiText";
 
 interface StatusBadgeProps {
     status: InvestigationStatus;
@@ -24,11 +25,12 @@ const statusStyles: Record<
 function StatusBadge({
     status,
 }: StatusBadgeProps) {
+    const text = useUiText();
     return (
         <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-medium ${statusStyles[status]}`}
         >
-            {status}
+            {text(status)}
         </span>
     );
 }

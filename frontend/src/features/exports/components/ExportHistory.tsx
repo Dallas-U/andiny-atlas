@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 
 import Card from "../../../shared/components/Card";
+import { useUiText } from "../../../shared/i18n/useUiText";
+import i18n from "../../../i18n";
 
 import type {
     ExportHistoryItem,
@@ -13,23 +15,23 @@ interface ExportHistoryProps {
 function ExportHistory({
     history,
 }: ExportHistoryProps) {
+    const text = useUiText();
     return (
         <Card>
             <div>
                 <h2 className="text-xl font-semibold text-white">
-                    Trust Ledger
+                    {text("Trust Ledger")}
                 </h2>
 
                 <p className="mt-1 text-sm text-slate-400">
-                    Immutable export audit records stored by the
-                    Andiny Trust Ledger.
+                    {text("Immutable export audit records stored by the Andiny Trust Ledger.")}
                 </p>
             </div>
 
             {history.length === 0 ? (
                 <div className="mt-6 rounded-lg border border-dashed border-slate-700 p-6">
                     <p className="text-center text-sm text-slate-500">
-                        No Trust Ledger export records are available.
+                        {text("No Trust Ledger export records are available.")}
                     </p>
                 </div>
             ) : (
@@ -38,27 +40,27 @@ function ExportHistory({
                         <thead className="bg-slate-950/60">
                             <tr>
                                 <TableHeading>
-                                    File
+                                    {text("File")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Source
+                                    {text("Source")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Format
+                                    {text("Format")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Records
+                                    {text("Records")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Status
+                                    {text("Status")}
                                 </TableHeading>
 
                                 <TableHeading>
-                                    Exported At
+                                    {text("Exported At")}
                                 </TableHeading>
                             </tr>
                         </thead>
@@ -76,14 +78,14 @@ function ExportHistory({
                                     <TableCell>
                                         {item.source ===
                                             "reports"
-                                            ? "Investigation Reports"
-                                            : "Investigation Analytics"}
+                                            ? text("Investigation Reports")
+                                            : text("Investigation Analytics")}
                                     </TableCell>
 
                                     <TableCell>
                                         {item.export_format ===
                                             "excel"
-                                            ? "Excel (.xlsx)"
+                                            ? text("Excel (.xlsx)")
                                             : item.export_format.toUpperCase()}
                                     </TableCell>
 
@@ -100,16 +102,14 @@ function ExportHistory({
                                                     : "text-red-400"
                                             }
                                         >
-                                            {item.status}
+                                            {text(item.status)}
                                         </span>
                                     </TableCell>
 
                                     <TableCell>
                                         {new Date(
                                             item.timestamp_utc,
-                                        ).toLocaleString(
-                                            "en-GB",
-                                        )}
+                                        ).toLocaleString(i18n.resolvedLanguage === "fr" ? "fr-FR" : i18n.resolvedLanguage === "es" ? "es-ES" : "en-GB")}
                                     </TableCell>
                                 </tr>
                             ))}
