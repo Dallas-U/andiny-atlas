@@ -62,7 +62,7 @@ function DashboardSidebar() {
               : "roles.unknown";
 
     return (
-        <aside className="atlas-sidebar flex max-h-[46vh] flex-col gap-5 overflow-y-auto bg-[#1B293A] px-3 py-4 text-[#E6EDF5] lg:sticky lg:top-0 lg:max-h-screen lg:h-screen lg:border-r lg:border-[#2A3B50] lg:px-3.5 lg:py-5">
+        <aside className="atlas-sidebar flex max-h-[46vh] flex-col gap-5 overflow-y-auto bg-[#1B293A] px-3 py-4 text-[#E6EDF5] md:sticky md:top-0 md:max-h-screen md:h-screen md:border-r md:border-[#2A3B50] md:px-3.5 md:py-5">
             <div className="flex shrink-0 items-center gap-2.5 px-2">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#60A9ED] text-sm font-bold text-[#10243A]">
                     A
@@ -90,7 +90,7 @@ function DashboardSidebar() {
                             <p className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#9AADC1]">
                                 {t(group.labelKey)}
                             </p>
-                            <div className="flex gap-1 overflow-x-auto lg:grid lg:overflow-visible">
+                            <div className="flex gap-1 overflow-x-auto md:grid md:overflow-visible">
                                 {visibleItems.map((item) => {
                                     const Icon = item.icon;
                                     const isActive = "exact" in item && item.exact
@@ -102,7 +102,7 @@ function DashboardSidebar() {
                                             key={item.to}
                                             type="button"
                                             aria-current={isActive ? "page" : undefined}
-                                            className={`inline-flex shrink-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors lg:w-full ${isActive ? "bg-[#2A4059] text-white shadow-[inset_2px_0_#6EB5FB]" : "text-[#D2DEEB] hover:bg-[#22364D]"}`}
+                                            className={`inline-flex shrink-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors md:w-full ${isActive ? "bg-[#2A4059] text-white shadow-[inset_2px_0_#6EB5FB]" : "text-[#D2DEEB] hover:bg-[#22364D]"}`}
                                             onClick={() => {
                                                 void navigate({ to: item.to });
                                             }}
@@ -118,7 +118,7 @@ function DashboardSidebar() {
                 })}
             </nav>
 
-            <div className="mt-auto hidden shrink-0 border-t border-[#35475C] px-2 pt-3 text-[11px] leading-5 text-[#9AADC1] lg:block">
+            <div className="mt-auto hidden shrink-0 border-t border-[#35475C] px-2 pt-3 text-[11px] leading-5 text-[#9AADC1] md:block">
                 <span className="block truncate font-semibold text-[#EDF3F9]">
                     {currentUser?.full_name ?? t("roles.unknown")}
                 </span>

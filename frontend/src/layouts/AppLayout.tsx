@@ -9,7 +9,7 @@ type AppLayoutProps = {
 
 function AppLayout({ children }: AppLayoutProps) {
     return (
-        <div className="atlas-app-shell min-h-screen bg-[#F3F6FA] text-[#1C2D42] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+        <div className="atlas-app-shell min-h-screen bg-[#F3F6FA] text-[#1C2D42] md:grid md:grid-cols-[190px_minmax(0,1fr)]">
             <DashboardSidebar />
             <div className="min-w-0">
                 <DashboardHeader />
