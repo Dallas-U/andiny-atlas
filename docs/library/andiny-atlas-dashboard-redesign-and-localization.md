@@ -1,14 +1,13 @@
-# Andiny Atlas staging dashboard redesign and localization
+# Andiny Atlas engineering, frontend, and dashboard release record
 
-**Record date:** 4 December 2026
+**Record updated:** 7 December 2026
 **Environment:** Staging only
 **Organization used for simulation:** RC-001
+**Production impact:** None
 
-## Engineering and product change history
+## Engineering corrections and additions
 
-This record covers the engineering corrections, frontend additions, and dashboard work already on the staging branch, plus the localization changes now being prepared.
-
-### Engineering corrections and additions
+This record captures the engineering work completed for the Andiny Atlas staging simulation, including backend corrections that predate the current frontend release.
 
 - `4a81acc` — added PostgreSQL database compatibility.
 - `7b7e795`, `5efed3b`, `b2dbfb3` — configured staging deployment and allowed the staging frontend origin through CORS.
@@ -18,43 +17,41 @@ This record covers the engineering corrections, frontend additions, and dashboar
 - `ffca154`, `04f199b` — hardened authorization and tenant-scoped provisioning, and added the password hashing dependency.
 - `cd43720` — aligned customer administration with the backend API contract.
 - `954132e` — corrected investigation access and added the Search Investigations workflow.
-- `325613b` — changed both customer-name predicates to case-insensitive substring matching and added four regression tests. Focused backend tests passed (22); full backend suite passed (265).
+- `325613b` — changed both customer-name predicates to case-insensitive substring matching and added four regression tests. The focused backend suite passed 22 tests; the full backend suite passed 265 tests. This backend correction was deployed to staging separately from the frontend releases.
 
-### Frontend additions and redesign
+## Frontend features and dashboard redesign
 
-- Added the investigation search and detail workflow, organization and customer administration, user administration, reports, analytics, and export features over the course of the project.
+The frontend work added and refined investigation search and details, investigation creation, organization and customer administration, user administration, reports, analytics, exports, and the supervisor dashboard.
+
 - `7740fcb` — redesigned the RC-001 supervisor overview around operational status, priority cases, activity, and next actions.
-- `5f3aba9` — applied the Azure and graphite shell, left-side feature navigation, and consistent page framing across the frontend.
-- `27ba0f9` — kept the feature sidebar visible at tablet widths.
-- The staging frontend was previously deployed at `https://andiny-solutions-staging-frontend.onrender.com`; the last verified frontend source commit is `27ba0f9`. The search correction was separately deployed to the staging backend. Production was not changed.
+- `5f3aba9` — applied the Azure and graphite palette, left-side feature navigation, and consistent page framing across frontend features.
+- `27ba0f9` — kept feature navigation visible at tablet widths.
+- The overview and feature screens use the shared left navigation and responsive shell. The user selected the Azure and graphite palette and preferred the feature navigation on the left.
 
-## Overview
+## RC-001 simulation record
 
-The Andiny Atlas supervisor dashboard was redesigned with a left navigation rail and an Azure blue and graphite palette. The same shell and responsive navigation were applied to the authenticated frontend routes rather than only the overview page. Production and the staging backend were kept out of the frontend redesign deployment.
+The dashboard and search acceptance scenario used **Demo Borrower — LN-38117**, case ID `6a7ee836-3ca0-460c-91e9-70f600b88a66`, in organization RC-001.
 
-## Dashboard and frontend work
+The customer-name correction supports partial searches such as “Demo” and “Borrower.” Hosted checks for partial name, phone, status, and combined filters were completed during the earlier backend search release. Pagination could not be meaningfully exercised with the single matching simulation record. No staging records were mutated for these checks.
 
-- Applied the Azure and graphite visual system across the staging frontend, with the feature navigation on the left.
-- Continued the responsive layout work and deployed the frontend changes to the Render staging frontend.
-- Used the RC-001 simulation record **Demo Borrower — LN-38117** (case `6a7ee836-3ca0-460c-91e9-70f600b88a66`) for acceptance checks.
-- Fixed the customer-name search behavior in the backend so partial names such as “Demo” and “Borrower” match. Four regression tests were added; the focused backend suite passed 22 tests and the full backend suite passed 265 tests.
-- The search correction was previously deployed to the staging backend. Hosted checks covered partial name, phone, status, and combined filters. Pagination could not be meaningfully tested with only one matching simulation record. No staging data was changed.
+## French and Spanish localization
 
-## French and Spanish localization correction
+The initial language switch changed the overview, while some other features remained in English. The localization correction connected the shared French and Spanish text lookup to the routed frontend features, including investigations and search, case detail and history, creation, login, reports, analytics, exports, organization and user administration, shared status and empty-state components, and formatted dates. Known RC-001 reason and next-action text is localized when shown.
 
-The screenshots exposed English text on Investigations and Search Investigations while the overview changed language. The current localization pass connects French and Spanish text across investigation lifecycle, search, case detail/history, creation, login, reports, analytics, exports, organization and user administration, shared status/empty-state controls, and formatted dates. Known RC-001 case reason and next-action text is localized when displayed.
+- French and Spanish dictionaries: `frontend/src/i18n/locales/fr.json` and `frontend/src/i18n/locales/es.json`.
+- Shared UI string lookup: `frontend/src/shared/i18n/useUiText.ts`.
+- A source-key audit covered 270 strings passed through `useUiText`; no missing French or Spanish entries were found. Shared page-title and description sources were also covered.
+- The frontend production build passed on 4 December 2026. Vite emitted a large-chunk advisory; it did not fail the build.
 
-The locale dictionaries are maintained in `frontend/src/i18n/locales/fr.json` and `frontend/src/i18n/locales/es.json`. Shared source-string lookup is implemented in `frontend/src/shared/i18n/useUiText.ts`.
+## Staging release and acceptance
 
-## Verification and release state
+- Frontend release commit: `f3e7ab9d6f600fc26c2b0806bc86c883dad1c39b` (`Localize dashboard features in French and Spanish`).
+- GitHub branch: `staging/gate3-cors`, verified at that commit.
+- Render staging frontend: [andiny-solutions-staging-frontend](https://andiny-solutions-staging-frontend.onrender.com).
+- Render deploy: `dep-dc9a7ehksfps73di68jg`, status **live**, completed 4 December 2026 at 11:28 UTC.
+- On 7 December 2026, the user reviewed the staging pages and confirmed that they now align correctly.
+- The agent's isolated browser session remained at the sign-in screen and did not inherit the user's authenticated session. Therefore the visual review above is recorded as user-confirmed; a separate automated signed-in French/Spanish content assertion was not performed in that browser session.
 
-- Frontend production build completed successfully on 4 December 2026. Vite reported a large-chunk advisory; the build itself passed.
-- The localization work is committed locally on `remediation/authorization-gate3` as `b674d1f`. The remote `staging/gate3-cors` branch is still at `27ba0f9` because this environment could not authenticate its Git push; the work is not deployed yet.
-- Both locale files contain translations for every one of the 270 source strings currently passed through `useUiText`; a source-key audit found no missing French or Spanish entries. Shared page-title and description sources were also audited.
-- Frontend production build passed. Vite emitted its existing large-chunk advisory; it did not fail the build.
-- The language correction still needs a live staging pass in French and Spanish after commit/deploy, including authenticated checks of each routed feature. Production and the backend are outside this release.
-- Production remains unchanged. No backend deployment is part of this localization correction.
+## Scope and current state
 
-## Scope note
-
-This record captures the full project milestones above and the current release checkpoint. The localization source-key audit and production build pass; commit, staging deploy, and hosted French/Spanish acceptance remain before the release is complete.
+The completed release covers the engineering history, the frontend feature work, the Azure and graphite redesign, and French and Spanish localization. The backend partial-name search correction is a separate staging backend release. The localization and dashboard changes were deployed to the staging frontend only. Production was not changed, the staging backend was not redeployed for this frontend release, and no staging data was changed.
