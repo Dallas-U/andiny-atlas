@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { getCases } from "../../investigation/api/investigation.api";
+import { getCases, getMyCases } from "../../investigation/api/investigation.api";
 import type {
     CaseResponse,
     InvestigationStatus,
@@ -28,6 +28,7 @@ function RecentInvestigations() {
     const text = useUiText();
     const { currentUser } = useAuth();
     const organizationId = currentUser?.organization_id;
+    const isAgent = currentUser?.role === "agent";
     const [investigations, setInvestigations] = useState<CaseResponse[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
@@ -37,13 +38,15 @@ function RecentInvestigations() {
 
         async function loadRecentInvestigations(): Promise<void> {
             try {
-                const response = await getCases({
+                const query = {
                     page: 1,
                     page_size: 5,
-                    organization_id: organizationId ?? undefined,
                     sort_by: "timestamp",
                     sort_order: "desc",
-                });
+                } as const;
+                const response = isAgent
+                    ? await getMyCases(query)
+                    : await getCases({ ...query, organization_id: organizationId ?? undefined });
 
                 if (isMounted) {
                     setInvestigations(response.items);
@@ -65,7 +68,7 @@ function RecentInvestigations() {
         return () => {
             isMounted = false;
         };
-    }, [organizationId]);
+    }, [isAgent, organizationId]);
 
     function openInvestigation(caseId: string): void {
         void navigate({
@@ -79,10 +82,10 @@ function RecentInvestigations() {
             <div className="flex items-start justify-between gap-3 border-b border-[#E9EEF3] px-4 py-3.5 sm:px-5">
                 <div>
                     <h2 className="text-sm font-semibold text-[#253A51]">
-                        {t("dashboard.attention.title")}
+                        {t(isAgent ? "dashboard.recentInvestigations.myCasesTitle" : "dashboard.attention.title")}
                     </h2>
                     <p className="mt-1 text-xs text-[#64758A]">
-                        {t("dashboard.attention.subtitle")}
+                        {t(isAgent ? "dashboard.recentInvestigations.myCasesSubtitle" : "dashboard.attention.subtitle")}
                     </p>
                 </div>
                 <button
@@ -92,7 +95,7 @@ function RecentInvestigations() {
                     }}
                     className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#205F9E] hover:underline"
                 >
-                    {t("dashboard.recentInvestigations.viewAll")}
+                    {t(isAgent ? "dashboard.recentInvestigations.viewMyCases" : "dashboard.recentInvestigations.viewAll")}
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </button>
             </div>
@@ -117,10 +120,10 @@ function RecentInvestigations() {
                     </span>
                     <div>
                         <p className="text-sm font-semibold text-[#2B3F56]">
-                            {t("dashboard.recentInvestigations.emptyTitle")}
+                            {t(isAgent ? "dashboard.recentInvestigations.myCasesEmptyTitle" : "dashboard.recentInvestigations.emptyTitle")}
                         </p>
                         <p className="mt-1 text-xs leading-5 text-[#64758A]">
-                            {t("dashboard.recentInvestigations.emptyDescription")}
+                            {t(isAgent ? "dashboard.recentInvestigations.myCasesEmptyDescription" : "dashboard.recentInvestigations.emptyDescription")}
                         </p>
                     </div>
                 </div>

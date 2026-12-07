@@ -22,9 +22,14 @@
             "investigationDetails": "Detalles de la investigación"
         },
         "supervisorWorkspace": "Espacio del supervisor",
+        "agentWorkspace": "Espacio del agente",
+        "generalWorkspace": "Espacio operativo",
         "greeting": "Buenos días, {{name}}",
         "overviewSubtitle": "Las investigaciones de tu organización y el siguiente paso que debes dar.",
+        "agentOverviewSubtitle": "Tus investigaciones asignadas y la siguiente acción que debes realizar.",
         "footer": "Andiny Atlas · Panel del supervisor",
+        "agentFooter": "Andiny Atlas · Espacio del agente",
+        "generalFooter": "Andiny Atlas · Panel operativo",
         "organizationScoped": "Los casos mostrados respetan el acceso de tu organización.",
         "attention": {
             "title": "Investigación que requiere atención",
@@ -150,6 +155,11 @@
             "loadError": "No se pudieron cargar las investigaciones recientes.",
             "emptyTitle": "Aún no hay investigaciones",
             "emptyDescription": "Inicia tu primera investigación utilizando las Acciones rápidas anteriores. Las investigaciones recientes aparecerán aquí automáticamente.",
+            "myCasesTitle": "Mis investigaciones",
+            "myCasesSubtitle": "Revisa las investigaciones asignadas a tu cuenta.",
+            "viewMyCases": "Ver mis investigaciones",
+            "myCasesEmptyTitle": "Aún no hay investigaciones asignadas",
+            "myCasesEmptyDescription": "Las investigaciones asignadas a tu cuenta aparecerán aquí.",
             "case": "Caso"
         },
         "branchPerformance": {

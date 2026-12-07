@@ -96,3 +96,19 @@ The staging backend and frontend are configured on `staging/gate3-cors` with Ren
 Render history rechecked on 7 December 2026 shows the staging backend deployment `dep-dc83aj67bikc73feqphg` at `325613b` as **live**, and the staging frontend deployment `dep-dc9a7ehksfps73di68jg` at `f3e7ab9` as **live**. Both staging services have auto-deploy disabled. The production services are configured for auto-deploy from `master`; the production deployment state was not inspected or changed as part of this staging audit.
 
 The next safe sequence is: verify Meridian role values and capabilities; complete role-based staging acceptance without mutating simulation data; close the outstanding engineering gates; decide whether unavailable dashboard features are required for the launch offer; complete commercial value discovery; then assemble and review the production checklist for an explicit launch decision. This record is a status and work register, not production release approval.
+
+## Agent dashboard staging correction
+
+**Follow-up date:** 7 December 2026
+
+During the Meridian simulation, the signed-in account displayed as **RC001 Operational Support Officer** had application role **Agent**. Its own-investigations page loaded successfully, and Analytics loaded one investigation. The overview, however, requested organization-wide statistics and recent cases, which are Supervisor-only backend endpoints. It displayed load errors and used Supervisor-specific headings and panels. The dashboard's Search Investigations quick action also led to a page that correctly denies Agent access.
+
+The correction follows the existing `AppLayout`, TanStack Router, `useAuth`, and investigation API architecture:
+
+- Agent overview loads `/support/my-cases` and labels the list as the Agent's own investigations.
+- Organization-wide statistics and Supervisor-only Team Workload and Today's Focus panels are omitted for Agents.
+- The organization Search quick action is hidden for Agents, consistent with the existing sidebar and route access guard.
+- Agent workspace labels and own-case empty states are available in English, French, and Spanish. Supervisor and other authorized roles retain their existing organization dashboard behavior.
+- No backend authorization rules or simulation records were changed.
+
+The frontend production build passed on 7 December 2026. Vite emitted the large-chunk advisory. JSON parsing succeeded for all three locale dictionaries, and `git diff --check` reported no whitespace errors; Git displayed only its LF-to-CRLF advisory. A local commit has been created on `remediation/authorization-gate3`. The push to `staging/gate3-cors` remains pending because the local Git Credential Manager could not launch its interactive credential prompt; staging frontend deployment and signed-in acceptance therefore remain pending too. Production remains untouched. The observed interface identified the RC-001 account label and Agent application role; the dashboard alone does not independently prove that the user's tenant is Meridian.

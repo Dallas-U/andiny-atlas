@@ -1,14 +1,17 @@
 import { Plus, Search } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../../../shared/auth/AuthContext";
 
 function QuickActions() {
     const navigate = useNavigate();
     const { t } = useTranslation();
+    const { currentUser } = useAuth();
+    const canSearchOrganizationCases = currentUser?.role !== "agent";
 
     return (
         <div className="flex flex-wrap gap-2" aria-label={t("dashboard.quickActions.title")}>
-            <button
+            {canSearchOrganizationCases && <button
                 type="button"
                 onClick={() => {
                     void navigate({ to: "/dashboard/search-investigations" });
@@ -17,7 +20,7 @@ function QuickActions() {
             >
                 <Search aria-hidden="true" className="h-4 w-4 text-[#52749A]" />
                 {t("dashboard.quickActions.searchInvestigations.title")}
-            </button>
+            </button>}
             <button
                 type="button"
                 onClick={() => {

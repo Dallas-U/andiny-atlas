@@ -75,6 +75,9 @@ function TodayFocusPanel() {
 function DashboardPage() {
     const { t } = useTranslation();
     const { currentUser } = useAuth();
+    const isSupervisor = currentUser?.role === "supervisor";
+    const isAgent = currentUser?.role === "agent";
+    const canViewOrganizationDashboard = currentUser?.role !== "agent";
     const greeting = currentUser?.role === "supervisor"
         ? t("roles.supervisor")
         : currentUser?.full_name ?? t("roles.unknown");
@@ -84,31 +87,29 @@ function DashboardPage() {
                     <section className="mb-6 flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
                         <div>
                             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52749A]">
-                                {t("dashboard.supervisorWorkspace")}
+                                {t(isSupervisor ? "dashboard.supervisorWorkspace" : isAgent ? "dashboard.agentWorkspace" : "dashboard.generalWorkspace")}
                             </p>
                             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#172B42] sm:text-[28px]">
                                 {t("dashboard.greeting", { name: greeting })}
                             </h1>
                             <p className="mt-1.5 max-w-2xl text-sm text-[#64758A]">
-                                {t("dashboard.overviewSubtitle")}
+                                {t(isAgent ? "dashboard.agentOverviewSubtitle" : "dashboard.overviewSubtitle")}
                             </p>
                         </div>
                         <QuickActions />
                     </section>
 
-                    <InvestigationStatistics />
+                    {canViewOrganizationDashboard && <InvestigationStatistics />}
 
-                    <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[1.55fr_1fr]">
+                    <div className={`mt-4 grid grid-cols-1 gap-4 ${isSupervisor ? "xl:grid-cols-[1.55fr_1fr]" : ""}`}>
                         <RecentInvestigations />
-                        <TeamWorkloadPanel />
+                        {isSupervisor && <TeamWorkloadPanel />}
                     </div>
 
-                    <div className="mt-4">
-                        <TodayFocusPanel />
-                    </div>
+                    {isSupervisor && <div className="mt-4"><TodayFocusPanel /></div>}
 
                     <footer className="mt-6 flex flex-col gap-1 text-[11px] text-[#8391A2] sm:flex-row sm:items-center sm:justify-between">
-                        <span>{t("dashboard.footer")}</span>
+                        <span>{t(isAgent ? "dashboard.agentFooter" : isSupervisor ? "dashboard.footer" : "dashboard.generalFooter")}</span>
                         {currentUser?.organization_id && (
                             <span>{t("dashboard.organizationScoped")}</span>
                         )}

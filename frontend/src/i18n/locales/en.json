@@ -22,9 +22,14 @@
             "investigationDetails": "Investigation details"
         },
         "supervisorWorkspace": "Supervisor workspace",
+        "agentWorkspace": "Agent workspace",
+        "generalWorkspace": "Operational workspace",
         "greeting": "Good morning, {{name}}",
         "overviewSubtitle": "Your organisation’s investigations and the next step to take.",
+        "agentOverviewSubtitle": "Your assigned investigations and the next action to take.",
         "footer": "Andiny Atlas · Supervisor dashboard",
+        "agentFooter": "Andiny Atlas · Agent workspace",
+        "generalFooter": "Andiny Atlas · Operational dashboard",
         "organizationScoped": "Cases shown follow your organisation access.",
         "attention": {
             "title": "Investigation requiring attention",
@@ -150,6 +155,11 @@
             "loadError": "Unable to load recent investigations.",
             "emptyTitle": "No investigations yet",
             "emptyDescription": "Start your first investigation using the Quick Actions above. Recent investigations will appear here automatically.",
+            "myCasesTitle": "My investigations",
+            "myCasesSubtitle": "Review investigations assigned to your account.",
+            "viewMyCases": "View my investigations",
+            "myCasesEmptyTitle": "No investigations assigned yet",
+            "myCasesEmptyDescription": "Investigations assigned to your account will appear here.",
             "case": "Case"
         },
         "branchPerformance": {

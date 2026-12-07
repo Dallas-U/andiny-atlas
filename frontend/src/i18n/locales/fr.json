@@ -22,9 +22,14 @@
             "investigationDetails": "Détails de l’investigation"
         },
         "supervisorWorkspace": "Espace superviseur",
+        "agentWorkspace": "Espace agent",
+        "generalWorkspace": "Espace opérationnel",
         "greeting": "Bonjour, {{name}}",
         "overviewSubtitle": "Les investigations de votre organisation et la prochaine action à effectuer.",
+        "agentOverviewSubtitle": "Vos investigations attribuées et la prochaine action à effectuer.",
         "footer": "Andiny Atlas · Tableau de bord du superviseur",
+        "agentFooter": "Andiny Atlas · Espace agent",
+        "generalFooter": "Andiny Atlas · Tableau de bord opérationnel",
         "organizationScoped": "Les dossiers affichés respectent les accès de votre organisation.",
         "attention": {
             "title": "Investigation nécessitant votre attention",
@@ -150,6 +155,11 @@
             "loadError": "Impossible de charger les investigations récentes.",
             "emptyTitle": "Aucune investigation pour le moment",
             "emptyDescription": "Commencez votre première investigation à l'aide des Actions rapides ci-dessus. Les investigations récentes apparaîtront automatiquement ici.",
+            "myCasesTitle": "Mes investigations",
+            "myCasesSubtitle": "Consultez les investigations attribuées à votre compte.",
+            "viewMyCases": "Voir mes investigations",
+            "myCasesEmptyTitle": "Aucune investigation attribuée pour le moment",
+            "myCasesEmptyDescription": "Les investigations attribuées à votre compte apparaîtront ici.",
             "case": "Dossier"
         },
         "branchPerformance": {
