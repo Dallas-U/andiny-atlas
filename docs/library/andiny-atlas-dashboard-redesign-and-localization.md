@@ -55,3 +55,44 @@ The initial language switch changed the overview, while some other features rema
 ## Scope and current state
 
 The completed release covers the engineering history, the frontend feature work, the Azure and graphite redesign, and French and Spanish localization. The backend partial-name search correction is a separate staging backend release. The localization and dashboard changes were deployed to the staging frontend only. Production was not changed, the staging backend was not redeployed for this frontend release, and no staging data was changed.
+
+## Go-live readiness and architecture reconciliation
+
+**Audit date:** 7 December 2026
+
+**Repository state inspected:** `remediation/authorization-gate3` at `e0733e0b0d47464a9faaf495feed06036577d65a`; the working tree was clean before this Library update. The same commit is the current head of `origin/staging/gate3-cors`. The local branch is seven commits ahead of `origin/remediation/authorization-gate3`, so future publication must explicitly target the intended staging branch and must not assume the local branch's upstream is the release target.
+
+### Dashboard prototype versus the implemented application
+
+The selected Azure and graphite prototype is a **supervisor dashboard visual concept**, not a specification of every Andiny Atlas feature. The implemented app has a shared `AppLayout` containing `DashboardSidebar` and `DashboardHeader`; page navigation uses the TanStack Router routes in `frontend/src/app/router/router.tsx`, and the dashboard consumes existing application data/components. A future visual correction must remain within this architecture and use the real route, permission, API, and data contracts. It must not recreate the application as a static mockup or invent links/actions without an implemented capability.
+
+The current route tree contains overview, new investigation, investigations, search, investigation details, reports, analytics, organizations, exports, user administration, customer administration, and organization administration. The prototype's separate **Activity** and **Team workload** navigation entries do not have corresponding routes in that route tree. The live dashboard has a Team Workload card, but its content explicitly says the dashboard data lacks assignments, review queues, and due dates. Treat those as unimplemented or data-limited capabilities unless a separate implemented workflow is verified; do not present the prototype label as proof that a complete feature exists.
+
+### Verified role and dashboard gaps
+
+- The backend `UserRole` enum and frontend `UserRole` type currently define only `super_admin`, `admin`, `supervisor`, and `agent`.
+- The user has also created Meridian simulation accounts described as Operations Support Officer and Documentation Analyst. Those job titles are not represented as application roles in the inspected backend or frontend role types. Their actual account role values and allowed actions must be verified before role acceptance; do not silently map them to a privileged role or expand permissions without an approved role-to-capability matrix.
+- The current dashboard identifies the workspace as a Supervisor workspace even when the greeting can show another user's name. Role-specific dashboards and allowed actions therefore remain unverified.
+- The Team Workload card is an honest unavailable-data state, not a completed workload feature. A dedicated Activity route was not found in the current router.
+- The existing visual review confirms page alignment and the shared Azure/graphite shell. It does not, by itself, establish end-to-end feature correctness for every role or locale.
+
+### Remaining engineering, acceptance, and commercial gates
+
+The latest available E86 programme handover (25 November 2026) states that G4 is **not accepted** and that all 361 CLOSE-02 cases remain unexecuted. The G4 test mapping work and prior targeted tests are not a substitute for executing and accepting the full approved set. The retrieved G5 checkpoint records the Value Creation and Measurement Framework as completed and the Customer Value Discovery and ROI Assessment Framework as the next deliverable; customer willingness-to-pay and ROI remain unvalidated. No later Library evidence for closing these gates was found during this audit. These are programme gates, not frontend redesign tasks.
+
+Before a production release is described as ready, the release owner must close or explicitly disposition:
+
+1. The Meridian account role-to-capability mapping and acceptance of each created role, including Operations Support Officer and Documentation Analyst.
+2. End-to-end checks of each implemented feature under each role, including tenant-scoped investigations, details, creation, search, reports, analytics, exports, and administration where authorized; confirm French and Spanish on those routes as applicable.
+3. The approved G3/G4 engineering gates, including the 361 CLOSE-02 cases and any documented authorization, session, API-contract, or deployment corrections still marked open in the authoritative handover.
+4. A product decision on whether workload/activity are launch requirements. If they are, implement their data/API and route behavior through the established architecture before presenting them as available.
+5. G5 customer value discovery and ROI validation, with evidence kept separate from product capability claims.
+6. Production checklist evidence: approved release commit, full test results, production configuration, tenant isolation, database readiness, verified backups/recovery, health checks, monitoring, rollback, and named release sign-off.
+
+### Release boundaries and next sequence
+
+The staging backend and frontend are configured on `staging/gate3-cors` with Render auto-deploy disabled; a Git push alone does not deploy those services. The production backend and frontend are on `master` with auto-deploy enabled. **Do not push a readiness or staging change to `master`; that would trigger a production deployment.** No production change or production deployment is recorded in this release.
+
+Render history rechecked on 7 December 2026 shows the staging backend deployment `dep-dc83aj67bikc73feqphg` at `325613b` as **live**, and the staging frontend deployment `dep-dc9a7ehksfps73di68jg` at `f3e7ab9` as **live**. Both staging services have auto-deploy disabled. The production services are configured for auto-deploy from `master`; the production deployment state was not inspected or changed as part of this staging audit.
+
+The next safe sequence is: verify Meridian role values and capabilities; complete role-based staging acceptance without mutating simulation data; close the outstanding engineering gates; decide whether unavailable dashboard features are required for the launch offer; complete commercial value discovery; then assemble and review the production checklist for an explicit launch decision. This record is a status and work register, not production release approval.
