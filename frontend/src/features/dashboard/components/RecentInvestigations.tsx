@@ -26,7 +26,7 @@ function RecentInvestigations() {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const text = useUiText();
-    const { currentUser } = useAuth();
+    const { currentUser, isLoadingUser } = useAuth();
     const organizationId = currentUser?.organization_id;
     const isAgent = currentUser?.role === "agent";
     const [investigations, setInvestigations] = useState<CaseResponse[]>([]);
@@ -34,6 +34,10 @@ function RecentInvestigations() {
     const [hasError, setHasError] = useState(false);
 
     useEffect(() => {
+        if (isLoadingUser || !currentUser) {
+            return;
+        }
+
         let isMounted = true;
 
         async function loadRecentInvestigations(): Promise<void> {
@@ -68,7 +72,7 @@ function RecentInvestigations() {
         return () => {
             isMounted = false;
         };
-    }, [isAgent, organizationId]);
+    }, [currentUser, isAgent, isLoadingUser, organizationId]);
 
     function openInvestigation(caseId: string): void {
         void navigate({

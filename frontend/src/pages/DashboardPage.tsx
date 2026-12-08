@@ -74,7 +74,7 @@ function TodayFocusPanel() {
 
 function DashboardPage() {
     const { t } = useTranslation();
-    const { currentUser } = useAuth();
+    const { currentUser, isLoadingUser } = useAuth();
     const isSupervisor = currentUser?.role === "supervisor";
     const isAgent = currentUser?.role === "agent";
     const canViewOrganizationDashboard = currentUser?.role !== "agent";
@@ -99,12 +99,16 @@ function DashboardPage() {
                         <QuickActions />
                     </section>
 
-                    {canViewOrganizationDashboard && <InvestigationStatistics />}
+                    {!isLoadingUser && currentUser && canViewOrganizationDashboard && (
+                        <InvestigationStatistics />
+                    )}
 
-                    <div className={`mt-4 grid grid-cols-1 gap-4 ${isSupervisor ? "xl:grid-cols-[1.55fr_1fr]" : ""}`}>
-                        <RecentInvestigations />
-                        {isSupervisor && <TeamWorkloadPanel />}
-                    </div>
+                    {!isLoadingUser && currentUser && (
+                        <div className={`mt-4 grid grid-cols-1 gap-4 ${isSupervisor ? "xl:grid-cols-[1.55fr_1fr]" : ""}`}>
+                            <RecentInvestigations />
+                            {isSupervisor && <TeamWorkloadPanel />}
+                        </div>
+                    )}
 
                     {isSupervisor && <div className="mt-4"><TodayFocusPanel /></div>}
 
